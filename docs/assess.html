@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWS Infrastructure Planner: оценка стоимости инфраструктуры</title>
+<meta name="description" content="Загрузите шаблон серверов и баз данных и получите оценку стоимости на AWS в трёх сценариях. Расчёт в браузере, данные никуда не отправляются.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#07264A;--navy2:#0B3566;--blue:#0069C8;--sky:#03A9F4;--ice:#7CC2FD;--pale:#F0F7FF;--line:#CFE4FA;--ink:#07264A;--mut:#4A6A8F;--ok:#0E9F6E;--okbg:#DDF5EA;--warn:#B76E00;--warnbg:#FFF1D0;--bad:#C2304A;--badbg:#FBE0E5;--r:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--pale);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}button{font-family:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header.h{background:var(--navy);color:#fff;position:relative;overflow:hidden;isolation:isolate;padding:28px 0 64px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:480px;height:480px;background:#0069C8;left:-120px;top:-140px;opacity:.75}
+.b2{width:420px;height:420px;background:#03A9F4;right:-100px;top:-80px;opacity:.45;animation-delay:-7s}
+@keyframes drift{to{transform:translate3d(50px,30px,0) scale(1.12)}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px;gap:12px;flex-wrap:wrap}
+.top a.back{color:#CFE6FF;text-decoration:none;font-weight:600;font-size:14px}
+.lang{display:flex;gap:6px}
+.lang button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--navy)}
+.eb{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--ice);margin:0 0 14px}
+h1{font-size:clamp(32px,5.4vw,58px);line-height:1.04;margin:0 0 16px;font-weight:800;letter-spacing:-.03em}
+h1 span{background:linear-gradient(90deg,#fff,#9ED7FF 60%,#03A9F4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,2vw,20px);color:#CFE6FF;max-width:760px;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#25B8FF,var(--sky));color:var(--navy);font-weight:700;padding:13px 22px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font-size:15px;transition:transform .2s,box-shadow .25s;box-shadow:0 10px 26px rgba(3,169,244,.3)}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:#fff;color:var(--blue);border:1.5px solid var(--blue);box-shadow:none}
+.btn.line:hover{background:var(--pale)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+main{margin-top:-34px;position:relative}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 60px rgba(7,38,74,.1);padding:28px;margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(7,38,74,.06)}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;margin-bottom:8px;font-size:14px}
+.step h3{margin:0 0 4px;font-size:16px}.step p{margin:0;color:var(--mut);font-size:14px}
+h2{margin:0 0 6px;font-size:24px;letter-spacing:-.015em}
+.sub{color:var(--mut);margin:0 0 18px;font-size:15px}
+.drop{border:2.5px dashed var(--ice);border-radius:20px;background:var(--pale);padding:34px 20px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.drop.over,.drop:hover{background:#E3F1FF;border-color:var(--blue)}
+.drop b{display:block;font-size:18px;margin-bottom:4px}.drop span{color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center}
+.set{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+@media(max-width:820px){.set{grid-template-columns:1fr 1fr}}
+.set label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin-bottom:6px}
+.set select,.set input{width:100%;font:inherit;font-weight:600;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);background:#fff}
+.note{font-size:13px;color:var(--mut)}
+.err{background:var(--badbg);color:#7A1B2D;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:14px}
+.warn{background:var(--warnbg);color:#6b4100;border-radius:12px;padding:10px 14px;font-size:13.5px;margin:0 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+@media(max-width:820px){.tabs{grid-template-columns:1fr}}
+.sc{border:2px solid var(--line);background:#fff;border-radius:20px;padding:20px;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;font-size:14px;color:var(--ink)}
+.sc:hover{transform:translateY(-3px)}
+.sc.on{border-color:var(--blue);box-shadow:0 14px 34px rgba(0,105,200,.18)}
+.sc h4{margin:0 0 6px;font-size:14px;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.sc .m{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.sc .m small{font-size:14px;color:var(--mut);font-weight:600}
+.sc .y{color:var(--mut);margin-top:2px}
+.sc p{margin:10px 0 0;color:var(--mut);font-size:13px}
+.mid{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:22px 26px;margin-bottom:20px;display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.mid b{font-size:clamp(26px,4vw,38px);font-variant-numeric:tabular-nums}
+.mid span{color:#BBD9F7;font-size:14px;display:block}
+.bars{display:flex;height:18px;border-radius:99px;overflow:hidden;background:var(--pale);margin:6px 0 10px}
+.bars i{display:block;height:100%;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-bottom:16px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:760px}
+th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.f{color:var(--mut);font-size:12.5px}
+tr.as td:first-child::after{content:" *";color:var(--warn);font-weight:800}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:var(--pale);color:var(--blue)}
+.tag.a{background:var(--warnbg);color:var(--warn)}
+tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
+.cta{background:linear-gradient(135deg,#EAF6FF,#fff);border:1px solid var(--line);border-radius:24px;padding:26px 28px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.cta h3{margin:0 0 4px;font-size:20px}.cta p{margin:0;color:var(--mut);font-size:14.5px;max-width:560px}
+footer{background:var(--navy);color:#B9DDFE;font-size:13px;padding:30px 0;margin-top:40px}
+footer a{color:var(--ice)}
+details.as{font-size:14px;color:var(--mut)}details.as summary{cursor:pointer;font-weight:700;color:var(--blue)}details.as li{margin:5px 0}
+.fade{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="h"><div class="blob b1"></div><div class="blob b2"></div>
+<div class="wrap">
+ <div class="top"><a class="back" href="./" data-i="back">← Playbook</a><div class="lang"><button id="lru" class="on" type="button">RU</button><button id="len" type="button">EN</button></div></div>
+ <p class="eb" data-i="eb">AWS Infrastructure Planner</p>
+ <h1><span data-i="h1">Сколько будет стоить ваша инфраструктура на AWS</span></h1>
+ <p class="lead" data-i="lead">Загрузите шаблон со списком серверов и баз данных. Страница подберёт размеры, посчитает стоимость по публичным ценам AWS в трёх сценариях и покажет формулу к каждой сумме.</p>
+</div></header>
+
+<main class="wrap">
+ <div class="steps">
+  <div class="step"><b>1</b><h3 data-i="s1t">Зарегистрируйтесь</h3><p data-i="s1p">Короткая форма: так мы сможем с вами связаться.</p></div>
+  <div class="step"><b>2</b><h3 data-i="s2t">Заполните шаблон</h3><p data-i="s2p">Листы Servers и Databases в формате AWS MPA.</p></div>
+  <div class="step"><b>3</b><h3 data-i="s3t">Получите оценку</h3><p data-i="s3p">Три сценария, формулы и отчёт в Excel.</p></div>
+ </div>
+
+ <section class="card">
+  <h2 data-i="uh">Загрузите файл</h2>
+  <p class="sub" data-i="us">Расчёт идёт в вашем браузере. Файл никуда не отправляется, пока вы сами не отправите его эксперту.</p>
+  <div class="row" style="margin:0 0 16px">
+   <a class="btn line" href="AWS-Infrastructure-Planner-template.xlsx" download data-i="dl">Скачать шаблон (Excel)</a>
+   <button class="btn line" id="sample" type="button" data-i="sample">Попробовать на примере</button>
+   <a class="btn" id="reg" href="#" target="_blank" rel="noopener" data-i="reg">Зарегистрироваться</a>
+  </div>
+  <div class="drop" id="drop" tabindex="0" role="button"><b data-i="dz">Перетащите заполненный Excel сюда</b><span data-i="dz2">или нажмите, чтобы выбрать файл (.xlsx)</span></div>
+  <input type="file" id="file" accept=".xlsx,.xls,.csv" class="hide">
+  <div id="msg"></div>
+  <div class="set">
+   <div><label for="region" data-i="reg_l">Регион AWS</label><select id="region"><option value="eu-central-1">EU (Frankfurt)</option><option value="eu-west-1">EU (Ireland)</option><option value="us-east-1">US East (N. Virginia)</option></select></div>
+   <div><label for="disc" data-i="disc_l">Скидка за обязательство, %</label><input id="disc" type="number" min="0" max="70" value="0"></div>
+   <div><label for="s3" data-i="s3_l">Хранилище S3, ГБ</label><input id="s3" type="number" min="0" value="0"></div>
+   <div><label for="egr" data-i="egr_l">Исходящий трафик, ГБ/мес</label><input id="egr" type="number" min="0" value="0"></div>
+  </div>
+  <p class="note" style="margin-top:10px" data-i="setn">Скидка за обязательство (Savings Plans, резервирование) зависит от договора: по умолчанию 0, чтобы не обещать лишнего.</p>
+ </section>
+
+ <section id="out" class="hide"></section>
+</main>
+
+<footer><div class="wrap">
+ <p style="margin:0 0 8px" data-i="src"></p>
+ <p style="margin:0" data-i="disc_f">Оценка предварительная и не заменяет официальный AWS Pricing Calculator. Это независимый проект, не материал AWS.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var TALLY_REG="",TALLY_FILE="";   /* set to Tally form URLs */
+
+/* ---------- price catalog: AWS public pricing page data, Linux on-demand, USD ---------- */
+var CAT={
+ updated:{ec2:"2026-12-03",rds:"2026-12",ebs:"2026-12",s3:"2026-11-29",dt:"2026-11-19"},
+ ec2:{
+  "eu-central-1":{"t3.nano":0.006,"t3.micro":0.012,"t3.small":0.024,"t3.medium":0.048,"t3.large":0.096,"t3.xlarge":0.192,"t3.2xlarge":0.384,"c6i.large":0.097,"c6i.xlarge":0.194,"c6i.2xlarge":0.388,"c6i.4xlarge":0.776,"c6i.8xlarge":1.552,"c6i.16xlarge":3.104,"m6i.large":0.115,"m6i.xlarge":0.23,"m6i.2xlarge":0.46,"m6i.4xlarge":0.92,"m6i.8xlarge":1.84,"m6i.16xlarge":3.68,"r6i.large":0.152,"r6i.xlarge":0.304,"r6i.2xlarge":0.608,"r6i.4xlarge":1.216,"r6i.8xlarge":2.432,"r6i.16xlarge":4.864},
+  "eu-west-1":{"t3.nano":0.0057,"t3.micro":0.0114,"t3.small":0.0228,"t3.medium":0.0456,"t3.large":0.0912,"t3.xlarge":0.1824,"t3.2xlarge":0.3648,"c6i.large":0.0912,"c6i.xlarge":0.1824,"c6i.2xlarge":0.3648,"c6i.4xlarge":0.7296,"c6i.8xlarge":1.4592,"c6i.16xlarge":2.9184,"m6i.large":0.107,"m6i.xlarge":0.214,"m6i.2xlarge":0.428,"m6i.4xlarge":0.856,"m6i.8xlarge":1.712,"m6i.16xlarge":3.424,"r6i.large":0.141,"r6i.xlarge":0.282,"r6i.2xlarge":0.564,"r6i.4xlarge":1.128,"r6i.8xlarge":2.256,"r6i.16xlarge":4.512},
+  "us-east-1":{"t3.nano":0.0052,"t3.micro":0.0104,"t3.small":0.0208,"t3.medium":0.0416,"t3.large":0.0832,"t3.xlarge":0.1664,"t3.2xlarge":0.3328,"c6i.large":0.085,"c6i.xlarge":0.17,"c6i.2xlarge":0.34,"c6i.4xlarge":0.68,"c6i.8xlarge":1.36,"c6i.16xlarge":2.72,"m6i.large":0.096,"m6i.xlarge":0.192,"m6i.2xlarge":0.384,"m6i.4xlarge":0.768,"m6i.8xlarge":1.536,"m6i.16xlarge":3.072,"r6i.large":0.126,"r6i.xlarge":0.252,"r6i.2xlarge":0.504,"r6i.4xlarge":1.008,"r6i.8xlarge":2.016,"r6i.16xlarge":4.032}
+ },
+ rds:{ /* PostgreSQL Single-AZ, base sizes; larger sizes scale linearly within a family */
+  "eu-central-1":{"db.t3.medium":0.084,"db.t3.large":0.168,"db.m6i.large":0.212,"db.r6i.large":0.305,"gb":0.137},
+  "eu-west-1":{"db.t3.medium":0.078,"db.t3.large":0.156,"db.m6i.large":0.197,"db.r6i.large":0.28,"gb":0.127},
+  "us-east-1":{"db.t3.medium":0.072,"db.t3.large":0.145,"db.m6i.large":0.178,"db.r6i.large":0.25,"gb":0.115}
+ },
+ gp3:{"eu-central-1":0.0952,"eu-west-1":0.088,"us-east-1":0.08},
+ s3:{"eu-central-1":0.0245,"eu-west-1":0.023,"us-east-1":0.023},
+ egress:0.09, egressFree:100
+};
+var SZ={large:2,xlarge:4,"2xlarge":8,"4xlarge":16,"8xlarge":32,"16xlarge":64},SZX={large:1,xlarge:2,"2xlarge":4,"4xlarge":8,"8xlarge":16,"16xlarge":32};
+var T3={nano:[2,.5],micro:[2,1],small:[2,2],medium:[2,4],large:[2,8],xlarge:[4,16],"2xlarge":[8,32]};
+var RATIO={c6i:2,m6i:4,r6i:8};
+function spec(t){var p=t.split("."),f=p[0],s=p[1];if(f==="t3"||f==="db"&&0)return T3[s];return [SZ[s],SZ[s]*RATIO[f]]}
+function ec2List(reg){var o=[],m=CAT.ec2[reg];Object.keys(m).forEach(function(t){var sp=spec(t);o.push({t:t,fam:t.split(".")[0],v:sp[0],m:sp[1],p:m[t]})});return o}
+function rdsList(reg){var b=CAT.rds[reg],o=[];["medium","large"].forEach(function(s){var t="db.t3."+s,sp=T3[s];o.push({t:t,fam:"t3",v:sp[0],m:sp[1],p:b[t]})});
+ ["m6i","r6i"].forEach(function(f){Object.keys(SZ).forEach(function(s){o.push({t:"db."+f+"."+s,fam:f,v:SZ[s],m:SZ[s]*RATIO[f],p:+(b["db."+f+".large"]*SZX[s]).toFixed(4)})})});return o}
+
+/* ---------- scenarios: transparent sizing rules ---------- */
+var SC={
+ eco:{cpuBasis:"avg",cpuMul:1.5,cpuUtil:.8,ramUtil:.85,burst:true,sched:true,multiAZ:false,disk:"used"},
+ bal:{cpuBasis:"max",cpuMul:1,cpuUtil:.7,ramUtil:.8,burst:"nonprod",sched:false,multiAZ:"asis",disk:"full"},
+ perf:{cpuBasis:"max",cpuMul:1,cpuUtil:.5,ramUtil:.6,burst:false,sched:false,multiAZ:"prod",disk:"full"}
+};
+var NAME={ru:{eco:"Экономный",bal:"Сбалансированный",perf:"Надёжный"},en:{eco:"Economy",bal:"Balanced",perf:"High availability"}};
+
+/* ---------- i18n ---------- */
+var I={
+ru:{back:"← Playbook",eb:"AWS Infrastructure Planner",h1:"Сколько будет стоить ваша инфраструктура на AWS",lead:"Загрузите шаблон со списком серверов и баз данных. Страница подберёт размеры, посчитает стоимость по публичным ценам AWS в трёх сценариях и покажет формулу к каждой сумме.",
+ s1t:"Зарегистрируйтесь",s1p:"Короткая форма: так мы сможем с вами связаться.",s2t:"Заполните шаблон",s2p:"Листы Servers и Databases в формате AWS MPA.",s3t:"Получите оценку",s3p:"Три сценария, формулы и отчёт в Excel.",
+ uh:"Загрузите файл",us:"Расчёт идёт в вашем браузере. Файл никуда не отправляется, пока вы сами не отправите его эксперту.",dl:"Скачать шаблон (Excel)",sample:"Попробовать на примере",reg:"Зарегистрироваться",dz:"Перетащите заполненный Excel сюда",dz2:"или нажмите, чтобы выбрать файл (.xlsx)",
+ reg_l:"Регион AWS",disc_l:"Скидка за обязательство, %",s3_l:"Хранилище S3, ГБ",egr_l:"Исходящий трафик, ГБ/мес",setn:"Скидка за обязательство (Savings Plans, резервирование) зависит от договора: по умолчанию 0, чтобы не обещать лишнего.",
+ src:"Источники цен: публичные данные страниц цен AWS (EC2, RDS, EBS, S3, передача данных), Linux, по требованию, USD. Даты публикации: EC2 {ec2}, S3 {s3}, трафик {dt}.",disc_f:"Оценка предварительная и не заменяет официальный AWS Pricing Calculator. Это независимый проект, не материал AWS.",
+ mo:"в мес.",yr:"в год",mid:"Ориентир (сбалансированный)",range:"Диапазон по сценариям",srv:"Серверы",dbs:"Базы данных",stor:"Диски",net:"S3 и трафик",
+ res:"Ресурс",kind:"Тип",how:"Подбор",formula:"Формула",cost:"$ в мес.",total:"Итого в месяц",assumed:"* значение не указано в файле, взято допущение",
+ d_eco:"Подбор по средней нагрузке, экономичные типы, тестовые среды по графику.",d_bal:"Подбор по пиковой нагрузке с запасом 30%, как указано в файле.",d_perf:"Запас по пику 50%, базы с резервированием в двух зонах для рабочей среды.",
+ asm:"Допущения расчёта",a1:"Только Linux, оплата по требованию, USD. Без налогов, поддержки AWS и лицензий.",a2:"Серверы подбираются из семейств t3, c6i, m6i, r6i; GPU пока не рассчитываются.",a3:"Базы PostgreSQL считаются как Amazon RDS: цена экземпляра растёт линейно по размеру внутри семейства. Другие движки пока не считаются.",a4:"Сервер, на котором размещена база, заменяется её управляемым аналогом и не считается как сервер.",a5:"Нет данных о нагрузке: берём 2 vCPU, 4 ГБ и 50 ГБ диска. Такие строки помечены *.",
+ x:"Скачать отчёт (Excel)",ctah:"Хотите разобрать результат с экспертом?",ctap:"Отправьте файл и контакты, мы свяжемся с вами и поможем с архитектурой и кредитами AWS Activate.",ctab:"Отправить файл эксперту",
+ c_credit:"Хватит ли кредитов",c_cred:"Сумма кредитов, $",c_res:"Покроют около {m} мес. в сбалансированном сценарии.",
+ e_sheet:"Не найден лист Servers. Используйте шаблон.",e_empty:"В файле нет строк серверов.",e_read:"Не удалось прочитать файл. Нужен .xlsx в формате шаблона.",ok:"Файл прочитан: серверов {s}, баз {d}.",
+ skipdb:"База {n}: движок {e} пока не рассчитывается, сервер оставлен как обычный.",nodata:"Сервер {n}: нет данных о нагрузке, взяты допущения.",over:"{n}: требуется больше, чем в каталоге, взят максимальный тип.",
+ sv:"Сервер",db:"БД",disk:"диск",inst:"экземпляр",hrs:"ч"},
+en:{back:"← Playbook",eb:"AWS Infrastructure Planner",h1:"What your infrastructure would cost on AWS",lead:"Upload a template with your servers and databases. The page right-sizes resources, prices them with public AWS rates in three scenarios and shows the formula behind every amount.",
+ s1t:"Register",s1p:"A short form so we can get in touch.",s2t:"Fill in the template",s2p:"Servers and Databases sheets in AWS MPA format.",s3t:"Get the estimate",s3p:"Three scenarios, formulas and an Excel report.",
+ uh:"Upload your file",us:"Calculation runs in your browser. The file is not sent anywhere until you choose to send it to an expert.",dl:"Download template (Excel)",sample:"Try with a sample",reg:"Register",dz:"Drop your filled-in Excel here",dz2:"or click to choose a file (.xlsx)",
+ reg_l:"AWS region",disc_l:"Commitment discount, %",s3_l:"S3 storage, GB",egr_l:"Outbound traffic, GB/month",setn:"A commitment discount (Savings Plans, reservations) depends on your agreement: default is 0 to avoid overpromising.",
+ src:"Price sources: public AWS pricing page data (EC2, RDS, EBS, S3, data transfer), Linux, on-demand, USD. Published: EC2 {ec2}, S3 {s3}, transfer {dt}.",disc_f:"This estimate is preliminary and does not replace the official AWS Pricing Calculator. Independent project, not an AWS material.",
+ mo:"per month",yr:"per year",mid:"Reference (balanced)",range:"Range across scenarios",srv:"Servers",dbs:"Databases",stor:"Disks",net:"S3 and traffic",
+ res:"Resource",kind:"Type",how:"Sizing",formula:"Formula",cost:"$ / month",total:"Total per month",assumed:"* value missing in the file, an assumption was used",
+ d_eco:"Sized on average load, cost-efficient types, non-production on a schedule.",d_bal:"Sized on peak load with 30% headroom, as stated in the file.",d_perf:"50% peak headroom, Multi-AZ databases for production.",
+ asm:"Assumptions",a1:"Linux only, on-demand, USD. No taxes, AWS support or licenses.",a2:"Servers are chosen from t3, c6i, m6i, r6i families; GPU is not calculated yet.",a3:"PostgreSQL databases are priced as Amazon RDS: instance price scales linearly by size within a family. Other engines are not priced yet.",a4:"A server hosting a database is replaced by its managed equivalent and is not counted as a server.",a5:"No load data: 2 vCPU, 4 GB and 50 GB disk are assumed. Such rows are marked *.",
+ x:"Download report (Excel)",ctah:"Want an expert to review the result?",ctap:"Send your file and contact details and we will help with architecture and AWS Activate credits.",ctab:"Send file to an expert",
+ c_credit:"Will credits be enough",c_cred:"Credits, $",c_res:"About {m} months in the balanced scenario.",
+ e_sheet:"Sheet Servers not found. Please use the template.",e_empty:"No server rows in the file.",e_read:"Could not read the file. Use an .xlsx in the template format.",ok:"File read: {s} servers, {d} databases.",
+ skipdb:"Database {n}: engine {e} is not priced yet, the server is kept as a regular server.",nodata:"Server {n}: no load data, assumptions used.",over:"{n}: needs more than the catalog offers, the largest type was used.",
+ sv:"Server",db:"DB",disk:"disk",inst:"instance",hrs:"h"}
+};
+var lang="ru";
+function t(k,v){var s=I[lang][k]||k;if(v)Object.keys(v).forEach(function(x){s=s.replace("{"+x+"}",v[x])});return s}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(function(e){var k=e.getAttribute("data-i");if(k==="src"){e.textContent=t("src",{ec2:CAT.updated.ec2,s3:CAT.updated.s3,dt:CAT.updated.dt})}else e.textContent=t(k)});
+ $("#lru").classList.toggle("on",lang==="ru");$("#len").classList.toggle("on",lang==="en");if(LAST)render()}
+$("#lru").onclick=function(){lang="ru";applyLang()};$("#len").onclick=function(){lang="en";applyLang()};
+
+/* ---------- parsing ---------- */
+function norm(s){return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+function colmap(row,keys){var m={};Object.keys(row).forEach(function(h){var n=norm(h);Object.keys(keys).forEach(function(k){if(m[k])return;if(keys[k](n))m[k]=h})});return m}
+var SK={id:function(n){return n==="serverid"},host:function(n){return n==="hostname"},cpus:function(n){return n==="numcpus"},cores:function(n){return n==="numcorespercpu"},thr:function(n){return n==="numthreadspercore"},
+ maxc:function(n){return n.indexOf("maxcpu")===0},avgc:function(n){return n.indexOf("avgcpu")===0},ram:function(n){return n.indexOf("totalram")===0},maxr:function(n){return n.indexOf("maxram")===0},avgr:function(n){return n.indexOf("avgram")===0},
+ up:function(n){return n==="uptime"},env:function(n){return n.indexOf("environment")===0},disk:function(n){return n.indexOf("storagetotaldisk")===0},util:function(n){return n.indexOf("storageutilization")===0}};
+var DK={id:function(n){return n==="databaseid"},name:function(n){return n==="dbname"},eng:function(n){return n==="sourceenginetype"},size:function(n){return n.indexOf("totalsize")===0},srv:function(n){return n==="serverid"},dep:function(n){return n==="deploymenttype"},tgt:function(n){return n==="targetengine"},cores:function(n){return n==="cpucores"}};
+function num(x){var v=parseFloat(String(x).replace(",","."));return isFinite(v)?v:null}
+function parseWb(wb){
+ var sn=wb.SheetNames.filter(function(n){return norm(n)==="servers"})[0];if(!sn)throw new Error("e_sheet");
+ var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:""}).filter(function(r){return Object.keys(r).some(function(k){return String(r[k]).trim()!==""})});
+ if(!rows.length)throw new Error("e_empty");
+ var cm=colmap(rows[0],SK);
+ var servers=rows.map(function(r,i){var g=function(k){return cm[k]?r[cm[k]]:""};
+  var cpus=num(g("cpus")),cores=num(g("cores")),thr=num(g("thr"));var vcpu=cpus?cpus*(cores||1)*(thr||1):null;
+  return {id:String(g("id")||("S-"+(i+1))),host:String(g("host")||""),vcpu:vcpu,ram:num(g("ram")),maxc:num(g("maxc")),avgc:num(g("avgc")),maxr:num(g("maxr")),avgr:num(g("avgr")),up:String(g("up")||""),env:String(g("env")||""),disk:num(g("disk")),util:num(g("util"))}});
+ var dn=wb.SheetNames.filter(function(n){return norm(n)==="databases"})[0],dbs=[];
+ if(dn){var dr=XLSX.utils.sheet_to_json(wb.Sheets[dn],{defval:""}).filter(function(r){return Object.keys(r).some(function(k){return String(r[k]).trim()!==""})});
+  if(dr.length){var dm=colmap(dr[0],DK);dbs=dr.map(function(r,i){var g=function(k){return dm[k]?r[dm[k]]:""};return {id:String(g("id")||("D-"+(i+1))),name:String(g("name")||""),eng:String(g("eng")||""),size:num(g("size")),srv:String(g("srv")||""),dep:String(g("dep")||""),tgt:String(g("tgt")||""),cores:num(g("cores"))}})}}
+ return {servers:servers,dbs:dbs};
+}
+function hoursOf(up){var s=String(up).toLowerCase();if(/24\s*x\s*7|24\/7|24x7|^$/.test(s))return 730;var m=s.match(/(\d+)\s*x\s*(\d+)/);if(m){var h=+m[1],d=+m[2];if(h<=24&&d<=7)return Math.round(h*d*52/12)}return 730}
+function isNonProd(e){return /dev|test|stag|qa|uat|sandbox/i.test(e)}
+function fmt(x){return x.toLocaleString(lang==="ru"?"ru-RU":"en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function money(x){return "$"+fmt(x)}
+
+/* ---------- calculation ---------- */
+function pick(list,cpuNeed,ramNeed,allow){var c=list.filter(function(x){return x.v>=Math.ceil(cpuNeed)&&x.m>=ramNeed&&allow.indexOf(x.fam)>=0}).sort(function(a,b){return a.p-b.p});
+ if(c.length)return {x:c[0],over:false};var all=list.filter(function(x){return allow.indexOf(x.fam)>=0}).sort(function(a,b){return b.v-a.v||b.m-a.m});return {x:all[0],over:true}}
+function sizing(s,cfg,assumedFlags){
+ var vcpu=s.vcpu,ram=s.ram,a=false;
+ if(!vcpu||!ram){vcpu=vcpu||2;ram=ram||4;a=true}
+ var mx=s.maxc,av=s.avgc,mr=s.maxr;
+ if(mx==null&&av==null){mx=70;av=30;a=true}else{if(mx==null)mx=Math.min(100,av*2);if(av==null)av=mx/2}
+ if(mr==null){mr=s.avgr!=null?Math.min(100,s.avgr*1.5):70}
+ var basis=cfg.cpuBasis==="avg"?av:mx;
+ var cpuNeed=Math.max(.1,vcpu*(basis/100)*cfg.cpuMul/cfg.cpuUtil),ramNeed=Math.max(.25,ram*(mr/100)/cfg.ramUtil);
+ return {cpuNeed:cpuNeed,ramNeed:ramNeed,assumed:a,vcpu:vcpu,ram:ram,basis:basis,avg:av,mx:mx}
+}
+function calc(data,reg,disc,s3gb,egr){
+ var out={};var warns=[];var dm=(100-disc)/100;
+ var ec=ec2List(reg),rd=rdsList(reg),gp=CAT.gp3[reg],rb=CAT.rds[reg];
+ var dbServers={};data.dbs.forEach(function(d){if(d.srv&&/postgres/i.test(d.eng+" "+d.tgt))dbServers[d.srv]=1});
+ data.dbs.forEach(function(d){if(!/postgres/i.test(d.eng+" "+d.tgt))warns.push(t("skipdb",{n:d.name||d.id,e:d.eng||"?"}))});
+ Object.keys(SC).forEach(function(key){
+  var cfg=SC[key],rows=[];
+  data.servers.forEach(function(s){
+   if(dbServers[s.id])return;
+   var z=sizing(s,cfg),np=isNonProd(s.env),burstOk=cfg.burst===true?(z.avg<=20):cfg.burst==="nonprod"?(z.avg<=10||(np&&z.avg<=30)):false;
+   var allow=["c6i","m6i","r6i"].concat(burstOk?["t3"]:[]);
+   var pk=pick(ec,z.cpuNeed,z.ramNeed,allow);if(pk.over)warns.push(t("over",{n:s.host||s.id}));
+   var h=hoursOf(s.up);if(cfg.sched&&np)h=Math.min(h,220);
+   var cost=pk.x.p*h*dm;
+   rows.push({grp:"srv",name:(s.host||s.id),kind:pk.x.t,how:z.vcpu+" vCPU, "+z.ram+" GB, "+(z.basis).toFixed(0)+"% → "+z.cpuNeed.toFixed(1)+" vCPU / "+z.ramNeed.toFixed(1)+" GB",formula:pk.x.t+": "+pk.x.p+" × "+h+" "+t("hrs")+(disc?" × "+dm.toFixed(2):""),cost:cost,assumed:z.assumed});
+   var gb=s.disk,ass=false;if(!gb){gb=50;ass=true}
+   var prov=cfg.disk==="used"?Math.max(20,Math.ceil(gb*Math.max((s.util||40),30)/100/0.7)):gb;
+   rows.push({grp:"stor",name:(s.host||s.id)+" ("+t("disk")+")",kind:"EBS gp3",how:gb+" GB",formula:prov+" GB × "+gp,cost:prov*gp,assumed:ass||z.assumed&&!s.disk});
+   if(z.assumed)warns.push(t("nodata",{n:s.host||s.id}));
+  });
+  data.dbs.forEach(function(d){
+   if(!/postgres/i.test(d.eng+" "+d.tgt))return;
+   var srv=data.servers.filter(function(s){return s.id===d.srv})[0]||{};
+   var z=sizing(srv.vcpu?srv:{vcpu:d.cores,ram:null,maxc:srv.maxc,avgc:srv.avgc,maxr:srv.maxr,avgr:srv.avgr},cfg);
+   var np=isNonProd(srv.env||""),burstOk=cfg.burst===true?(z.avg<=20):cfg.burst==="nonprod"?(z.avg<=10||(np&&z.avg<=30)):false;
+   var allow=["m6i","r6i"].concat(burstOk?["t3"]:[]);
+   var pk=pick(rd,z.cpuNeed,z.ramNeed,allow);if(pk.over)warns.push(t("over",{n:d.name||d.id}));
+   var multi=cfg.multiAZ==="prod"?!np:cfg.multiAZ==="asis"?/multi/i.test(d.dep):false;var mul=multi?2:1;
+   var h=hoursOf(srv.up||"");if(cfg.sched&&np)h=Math.min(h,220);
+   var gb=d.size||20,sg=Math.ceil(gb*1.3);
+   rows.push({grp:"db",name:(d.name||d.id),kind:"RDS PostgreSQL "+pk.x.t.replace("db.","")+(multi?" Multi-AZ":""),how:z.vcpu+" vCPU, "+z.ram+" GB → "+z.cpuNeed.toFixed(1)+" vCPU / "+z.ramNeed.toFixed(1)+" GB",formula:pk.x.t+": "+pk.x.p+" × "+h+" "+t("hrs")+(multi?" × 2":"")+(disc?" × "+dm.toFixed(2):""),cost:pk.x.p*h*mul*dm,assumed:z.assumed});
+   rows.push({grp:"stor",name:(d.name||d.id)+" ("+t("disk")+")",kind:"RDS gp3",how:gb+" GB +30%",formula:sg+" GB × "+rb.gb+(multi?" × 2":""),cost:sg*rb.gb*mul,assumed:!d.size});
+  });
+  if(s3gb>0)rows.push({grp:"net",name:"S3 Standard",kind:"S3",how:s3gb+" GB",formula:s3gb+" GB × "+CAT.s3[reg],cost:s3gb*CAT.s3[reg],assumed:false});
+  if(egr>0){var bill=Math.max(0,egr-CAT.egressFree);rows.push({grp:"net",name:"Data transfer out",kind:"Internet",how:egr+" GB",formula:"("+egr+" − "+CAT.egressFree+") × "+CAT.egress,cost:bill*CAT.egress,assumed:false})}
+  var tot=0,grp={srv:0,db:0,stor:0,net:0};rows.forEach(function(r){tot+=r.cost;grp[r.grp]+=r.cost});
+  out[key]={rows:rows,total:tot,grp:grp};
+ });
+ var seen={};out.warns=warns.filter(function(w){if(seen[w])return false;seen[w]=1;return true});
+ return out;
+}
+
+/* ---------- render ---------- */
+var LAST=null,CUR="bal";
+var COL={srv:"#0069C8",db:"#03A9F4",stor:"#7CC2FD",net:"#0B3566"};
+function render(){
+ var R=LAST;if(!R)return;var box=$("#out");box.classList.remove("hide");
+ var h='<div class="tabs fade">';
+ ["eco","bal","perf"].forEach(function(k){h+='<button type="button" class="sc'+(k===CUR?" on":"")+'" data-k="'+k+'"><h4>'+NAME[lang][k]+'</h4><div class="m">'+money(R[k].total)+' <small>'+t("mo")+'</small></div><div class="y">'+money(R[k].total*12)+' '+t("yr")+'</div><p>'+t("d_"+k)+'</p></button>'});
+ h+='</div>';
+ h+='<div class="mid fade"><div><span>'+t("mid")+'</span><b>'+money(R.bal.total)+'</b> <span style="display:inline">'+t("mo")+'</span></div><div><span>'+t("range")+'</span><b>'+money(R.eco.total)+' – '+money(R.perf.total)+'</b></div></div>';
+ var S=R[CUR],g=S.grp,tot=S.total||1;
+ h+='<section class="card fade"><div class="bars">';["srv","db","stor","net"].forEach(function(k){h+='<i style="width:'+(g[k]/tot*100).toFixed(1)+'%;background:'+COL[k]+'"></i>'});
+ h+='</div><div class="leg">';["srv","db","stor","net"].forEach(function(k){h+='<span><i style="background:'+COL[k]+'"></i>'+t(k)+': '+money(g[k])+'</span>'});
+ h+='</div><div class="tw"><table><thead><tr><th>'+t("res")+'</th><th>'+t("kind")+'</th><th>'+t("how")+'</th><th>'+t("formula")+'</th><th style="text-align:right">'+t("cost")+'</th></tr></thead><tbody>';
+ S.rows.forEach(function(r){h+='<tr'+(r.assumed?' class="as"':'')+'><td>'+esc(r.name)+'</td><td><span class="tag">'+esc(r.kind)+'</span></td><td class="f">'+esc(r.how)+'</td><td class="f">'+esc(r.formula)+'</td><td class="n">'+money(r.cost)+'</td></tr>'});
+ h+='</tbody><tfoot><tr><td colspan="4">'+t("total")+'</td><td class="n">'+money(S.total)+'</td></tr></tfoot></table></div>';
+ if(S.rows.some(function(r){return r.assumed}))h+='<p class="note" style="margin-top:10px">'+t("assumed")+'</p>';
+ h+='</section>';
+ h+='<section class="card fade"><h2>'+t("c_credit")+'</h2><div class="row"><div style="max-width:220px"><label class="note" for="cr">'+t("c_cred")+'</label><input id="cr" type="number" min="0" value="5000" style="width:100%;font:inherit;font-weight:700;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"></div><div id="crr" style="font-weight:700"></div></div></section>';
+ if(R.warns.length){h+='<section class="card fade">';R.warns.slice(0,8).forEach(function(w){h+='<div class="warn">'+esc(w)+'</div>'});h+='</section>'}
+ h+='<section class="card fade"><details class="as"><summary>'+t("asm")+'</summary><ul><li>'+t("a1")+'</li><li>'+t("a2")+'</li><li>'+t("a3")+'</li><li>'+t("a4")+'</li><li>'+t("a5")+'</li></ul></details></section>';
+ h+='<div class="cta fade"><div><h3>'+t("ctah")+'</h3><p>'+t("ctap")+'</p></div><div class="row" style="margin:0"><button class="btn line" id="xl" type="button">'+t("x")+'</button><a class="btn" id="send" href="'+(TALLY_FILE||"#")+'" target="_blank" rel="noopener"'+(TALLY_FILE?'':' aria-disabled="true"')+'>'+t("ctab")+'</a></div></div>';
+ box.innerHTML=h;
+ box.querySelectorAll(".sc").forEach(function(b){b.onclick=function(){CUR=b.getAttribute("data-k");render()}});
+ function cr(){var c=+($("#cr").value)||0,m=R.bal.total>0?c/R.bal.total:0;$("#crr").textContent=t("c_res",{m:m.toFixed(1)})}
+ $("#cr").addEventListener("input",cr);cr();
+ $("#xl").onclick=exportXlsx;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function exportXlsx(){
+ var wb=XLSX.utils.book_new(),R=LAST;
+ var sum=[["Scenario","Monthly USD","Annual USD"]];["eco","bal","perf"].forEach(function(k){sum.push([NAME[lang][k],+R[k].total.toFixed(2),+(R[k].total*12).toFixed(2)])});
+ sum.push([],["Region",$("#region").value],["Prices","AWS public pricing data, Linux on-demand, USD"],["EC2 published",CAT.updated.ec2]);
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),"Summary");
+ ["eco","bal","perf"].forEach(function(k){var a=[["Resource","Type","Sizing","Formula","USD per month","Assumed"]];R[k].rows.forEach(function(r){a.push([r.name,r.kind,r.how,r.formula,+r.cost.toFixed(2),r.assumed?"yes":""])});a.push([],["Total","","","",+R[k].total.toFixed(2)]);XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),NAME.en[k])});
+ XLSX.writeFile(wb,"aws-infrastructure-estimate.xlsx");
+}
+function run(){
+ if(!DATA)return;
+ LAST=calc(DATA,$("#region").value,Math.min(70,Math.max(0,+$("#disc").value||0)),Math.max(0,+$("#s3").value||0),Math.max(0,+$("#egr").value||0));render();
+}
+["region","disc","s3","egr"].forEach(function(id){$("#"+id).addEventListener("input",run)});
+var DATA=null;
+function handle(buf){
+ var msg=$("#msg");msg.innerHTML="";
+ try{var wb=XLSX.read(buf,{type:"array"});DATA=parseWb(wb);msg.innerHTML='<div class="warn" style="background:var(--okbg);color:#066A47;margin-top:14px">'+t("ok",{s:DATA.servers.length,d:DATA.dbs.length})+'</div>';run();
+  setTimeout(function(){$("#out").scrollIntoView({behavior:"smooth",block:"start"})},80)}
+ catch(e){var k=I.ru[e.message]?e.message:"e_read";msg.innerHTML='<div class="err">'+t(k)+'</div>';DATA=null;LAST=null;$("#out").classList.add("hide")}
+}
+var drop=$("#drop"),inp=$("#file");
+drop.onclick=function(){inp.click()};drop.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();inp.click()}};
+["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
+["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
+function readFile(f){if(!f)return;var r=new FileReader();r.onload=function(){handle(new Uint8Array(r.result))};r.readAsArrayBuffer(f)}
+drop.addEventListener("drop",function(e){readFile(e.dataTransfer.files[0])});inp.onchange=function(){readFile(inp.files[0])};
+$("#sample").onclick=function(){fetch("AWS-Infrastructure-Planner-template.xlsx").then(function(r){return r.arrayBuffer()}).then(function(b){handle(new Uint8Array(b))}).catch(function(){$("#msg").innerHTML='<div class="err">'+t("e_read")+'</div>'})};
+var rg=$("#reg");if(TALLY_REG){rg.href=TALLY_REG}else{rg.classList.add("hide")}
+applyLang();
+window.__calc={calc:calc,parseWb:parseWb};
+})();
+</script>
+</body>
+</html>

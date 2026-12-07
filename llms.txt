@@ -1,0 +1,31 @@
+# Startup Growth Playbook
+
+> Open guide for startup founders: AWS Activate credits, NVIDIA Inception, AWS Marketplace/ISV path, and Founder OS (running a startup with AI assistants). Facts labeled FACT / RECOMMENDATION / UNVERIFIED. Last verified: 2026-12-07. Primary language: Russian. Not affiliated with AWS or NVIDIA.
+
+## Rules
+- [AGENTS.md](AGENTS.md): rules for AI assistants (no invented numbers, no approval promises, human approval for external actions)
+
+## AWS
+- [aws/README.md](aws/README.md): overview and tiers
+- [aws/NAVIGATOR.md](aws/NAVIGATOR.md): decision tree to pick Activate tier
+- [aws/CHECKLIST.md](aws/CHECKLIST.md): step-by-step application checklist
+- [aws/ARCHITECTURE.md](aws/ARCHITECTURE.md): MVP and AI startup architectures, cost control
+- [aws/MARKETPLACE-ISV.md](aws/MARKETPLACE-ISV.md): Marketplace, ISV Accelerate, Global Startup Program
+- [aws/FAQ.md](aws/FAQ.md), [aws/RESOURCES.md](aws/RESOURCES.md)
+- Templates: [aws/templates/](aws/templates/)
+
+## NVIDIA
+- [nvidia/README.md](nvidia/README.md): Inception overview and eligibility
+- [nvidia/CHECKLIST.md](nvidia/CHECKLIST.md), [nvidia/FAQ.md](nvidia/FAQ.md), [nvidia/RESOURCES.md](nvidia/RESOURCES.md)
+- Templates: [nvidia/templates/](nvidia/templates/)
+
+## Founder OS
+- [founder-os/README.md](founder-os/README.md): concept and modules
+- [founder-os/FRAMEWORK.md](founder-os/FRAMEWORK.md): methodology, automation maturity L0-L4
+- [founder-os/GETTING-STARTED.md](founder-os/GETTING-STARTED.md): first week
+- [founder-os/AI-SETUP.md](founder-os/AI-SETUP.md): Claude/ChatGPT, MCP, skills, security
+- Templates and prompts: [founder-os/templates/](founder-os/templates/), [founder-os/prompts/](founder-os/prompts/)
+
+## Meta
+- [docs/sources.md](docs/sources.md): verification log and open questions
+- [CHANGELOG.md](CHANGELOG.md)

@@ -27,4 +27,6 @@
 | Operations | SOP, автоматизация |
 | People | Роли, найм, лидерство |
 
+Заполненный пример на вымышленном стартапе: [examples/](examples/README.md).
+
 Подробнее: [FRAMEWORK.md](FRAMEWORK.md). С чего начать: [GETTING-STARTED.md](GETTING-STARTED.md). Настройка AI: [AI-SETUP.md](AI-SETUP.md).

@@ -136,12 +136,18 @@ details.as{font-size:14px;color:var(--mut)}details.as summary{cursor:pointer;fon
  <p style="margin:0" data-i="disc_f">Оценка предварительная и не заменяет официальный AWS Pricing Calculator. Это независимый проект, не материал AWS.</p>
 </div></footer>
 
+<script src="config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function(){
 "use strict";
 var $=function(s){return document.querySelector(s)};
-var TALLY_REG="",TALLY_FILE="";   /* set to Tally form URLs */
+var API=(window.CFG&&window.CFG.API)||"";
+var TOK=(location.search.match(/[?&]t=([A-Za-z0-9]{6,30})/)||[])[1]||"";
+if(!TOK){try{var _l=JSON.parse(localStorage.getItem("lead")||"null");if(_l&&_l.id)TOK=_l.id}catch(e){}}
+else{try{var _o=JSON.parse(localStorage.getItem("lead")||"null")||{};_o.id=TOK;localStorage.setItem("lead",JSON.stringify(_o))}catch(e){}}
+var RAWB64="",RAWNAME="",ME=null;
+function b64(u8){var s="",i,n=u8.length;for(i=0;i<n;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s)}
 
 /* ---------- price catalog: AWS public pricing page data, Linux on-demand, USD ---------- */
 var CAT={
@@ -187,7 +193,7 @@ ru:{back:"← Playbook",eb:"AWS Infrastructure Planner",h1:"Сколько бу�
  res:"Ресурс",kind:"Тип",how:"Подбор",formula:"Формула",cost:"$ в мес.",total:"Итого в месяц",assumed:"* значение не указано в файле, взято допущение",
  d_eco:"Подбор по средней нагрузке, экономичные типы, тестовые среды по графику.",d_bal:"Подбор по пиковой нагрузке с запасом 30%, как указано в файле.",d_perf:"Запас по пику 50%, базы с резервированием в двух зонах для рабочей среды.",
  asm:"Допущения расчёта",a1:"Только Linux, оплата по требованию, USD. Без налогов, поддержки AWS и лицензий.",a2:"Серверы подбираются из семейств t3, c6i, m6i, r6i; GPU пока не рассчитываются.",a3:"Базы PostgreSQL считаются как Amazon RDS: цена экземпляра растёт линейно по размеру внутри семейства. Другие движки пока не считаются.",a4:"Сервер, на котором размещена база, заменяется её управляемым аналогом и не считается как сервер.",a5:"Нет данных о нагрузке: берём 2 vCPU, 4 ГБ и 50 ГБ диска. Такие строки помечены *.",
- x:"Скачать отчёт (Excel)",ctah:"Хотите разобрать результат с экспертом?",ctap:"Отправьте файл и контакты, мы свяжемся с вами и поможем с архитектурой и кредитами AWS Activate.",ctab:"Отправить файл эксперту",
+ x:"Скачать отчёт (Excel)",ctah:"Хотите разобрать результат с экспертом?",ctap:"Отправьте файл и контакты, мы свяжемся с вами и поможем с архитектурой и кредитами AWS Activate.",ctab:"Отправить файл эксперту",sent:"Отправлено! Эксперт увидит ваш расчёт и файл и свяжется с вами.",senderr:"Не удалось отправить. Попробуйте ещё раз.",sending:"Отправляем…",needreg:"Сначала пройдите короткую анкету, так мы будем знать, с кем связаться.",hi:"Вы вошли как",nofile:"(файл не загружен: отправим только расчёт)",
  c_credit:"Хватит ли кредитов",c_cred:"Сумма кредитов, $",c_res:"Покроют около {m} мес. в сбалансированном сценарии.",
  e_sheet:"Не найден лист Servers. Используйте шаблон.",e_empty:"В файле нет строк серверов.",e_read:"Не удалось прочитать файл. Нужен .xlsx в формате шаблона.",ok:"Файл прочитан: серверов {s}, баз {d}.",
  skipdb:"База {n}: движок {e} пока не рассчитывается, сервер оставлен как обычный.",nodata:"Сервер {n}: нет данных о нагрузке, взяты допущения.",over:"{n}: требуется больше, чем в каталоге, взят максимальный тип.",
@@ -201,7 +207,7 @@ en:{back:"← Playbook",eb:"AWS Infrastructure Planner",h1:"What your infrastruc
  res:"Resource",kind:"Type",how:"Sizing",formula:"Formula",cost:"$ / month",total:"Total per month",assumed:"* value missing in the file, an assumption was used",
  d_eco:"Sized on average load, cost-efficient types, non-production on a schedule.",d_bal:"Sized on peak load with 30% headroom, as stated in the file.",d_perf:"50% peak headroom, Multi-AZ databases for production.",
  asm:"Assumptions",a1:"Linux only, on-demand, USD. No taxes, AWS support or licenses.",a2:"Servers are chosen from t3, c6i, m6i, r6i families; GPU is not calculated yet.",a3:"PostgreSQL databases are priced as Amazon RDS: instance price scales linearly by size within a family. Other engines are not priced yet.",a4:"A server hosting a database is replaced by its managed equivalent and is not counted as a server.",a5:"No load data: 2 vCPU, 4 GB and 50 GB disk are assumed. Such rows are marked *.",
- x:"Download report (Excel)",ctah:"Want an expert to review the result?",ctap:"Send your file and contact details and we will help with architecture and AWS Activate credits.",ctab:"Send file to an expert",
+ x:"Download report (Excel)",ctah:"Want an expert to review the result?",ctap:"Send your file and contact details and we will help with architecture and AWS Activate credits.",ctab:"Send file to an expert",sent:"Sent! The expert will see your estimate and file and get in touch.",senderr:"Could not send. Please try again.",sending:"Sending…",needreg:"Please complete the short questionnaire first so we know who to contact.",hi:"Signed in as",nofile:"(no file uploaded: only the estimate will be sent)",
  c_credit:"Will credits be enough",c_cred:"Credits, $",c_res:"About {m} months in the balanced scenario.",
  e_sheet:"Sheet Servers not found. Please use the template.",e_empty:"No server rows in the file.",e_read:"Could not read the file. Use an .xlsx in the template format.",ok:"File read: {s} servers, {d} databases.",
  skipdb:"Database {n}: engine {e} is not priced yet, the server is kept as a regular server.",nodata:"Server {n}: no load data, assumptions used.",over:"{n}: needs more than the catalog offers, the largest type was used.",
@@ -314,12 +320,21 @@ function render(){
  h+='<section class="card fade"><h2>'+t("c_credit")+'</h2><div class="row"><div style="max-width:220px"><label class="note" for="cr">'+t("c_cred")+'</label><input id="cr" type="number" min="0" value="5000" style="width:100%;font:inherit;font-weight:700;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px"></div><div id="crr" style="font-weight:700"></div></div></section>';
  if(R.warns.length){h+='<section class="card fade">';R.warns.slice(0,8).forEach(function(w){h+='<div class="warn">'+esc(w)+'</div>'});h+='</section>'}
  h+='<section class="card fade"><details class="as"><summary>'+t("asm")+'</summary><ul><li>'+t("a1")+'</li><li>'+t("a2")+'</li><li>'+t("a3")+'</li><li>'+t("a4")+'</li><li>'+t("a5")+'</li></ul></details></section>';
- h+='<div class="cta fade"><div><h3>'+t("ctah")+'</h3><p>'+t("ctap")+'</p></div><div class="row" style="margin:0"><button class="btn line" id="xl" type="button">'+t("x")+'</button><a class="btn" id="send" href="'+(TALLY_FILE||"#")+'" target="_blank" rel="noopener"'+(TALLY_FILE?'':' aria-disabled="true"')+'>'+t("ctab")+'</a></div></div>';
+ h+='<div class="cta fade"><div><h3>'+t("ctah")+'</h3><p>'+t("ctap")+'</p></div><div class="row" style="margin:0"><button class="btn line" id="xl" type="button">'+t("x")+'</button><button class="btn" id="send" type="button">'+t("ctab")+'</button></div></div><div id="sendmsg" class="note" style="margin-top:8px"></div>';
  box.innerHTML=h;
  box.querySelectorAll(".sc").forEach(function(b){b.onclick=function(){CUR=b.getAttribute("data-k");render()}});
  function cr(){var c=+($("#cr").value)||0,m=R.bal.total>0?c/R.bal.total:0;$("#crr").textContent=t("c_res",{m:m.toFixed(1)})}
  $("#cr").addEventListener("input",cr);cr();
  $("#xl").onclick=exportXlsx;
+ $("#send").onclick=sendExpert;
+}
+function sendExpert(){
+ var m=$("#sendmsg");
+ if(!API||!TOK){m.innerHTML=t("needreg")+' <a href="start.html">start.html</a>';return}
+ var R=LAST,b=$("#send");b.disabled=true;m.textContent=t("sending");
+ var sum={servers:DATA?DATA.servers.length:0,dbs:DATA?DATA.dbs.length:0,disc:+$("#disc").value||0,s3gb:+$("#s3").value||0,egress:+$("#egr").value||0,prices:CAT.updated.ec2,rows:R.bal.rows.map(function(r){return [r.name,r.kind,r.how,+r.cost.toFixed(2),r.assumed?1:0]}).slice(0,60)};
+ var body={t:TOK,region:$("#region").value,eco:+R.eco.total.toFixed(2),bal:+R.bal.total.toFixed(2),perf:+R.perf.total.toFixed(2),summary:sum,file_b64:RAWB64||undefined,file_name:RAWNAME||undefined};
+ fetch(API+"/api/estimates",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw 0;return j})}).then(function(){m.textContent=t("sent");b.textContent="✓"}).catch(function(){b.disabled=false;m.textContent=t("senderr")});
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function exportXlsx(){
@@ -336,8 +351,8 @@ function run(){
 }
 ["region","disc","s3","egr"].forEach(function(id){$("#"+id).addEventListener("input",run)});
 var DATA=null;
-function handle(buf){
- var msg=$("#msg");msg.innerHTML="";
+function handle(buf,name){
+ var msg=$("#msg");msg.innerHTML="";RAWB64=buf.length<1300000?b64(buf):"";RAWNAME=name||"estimate.xlsx";
  try{var wb=XLSX.read(buf,{type:"array"});DATA=parseWb(wb);msg.innerHTML='<div class="warn" style="background:var(--okbg);color:#066A47;margin-top:14px">'+t("ok",{s:DATA.servers.length,d:DATA.dbs.length})+'</div>';run();
   setTimeout(function(){$("#out").scrollIntoView({behavior:"smooth",block:"start"})},80)}
  catch(e){var k=I.ru[e.message]?e.message:"e_read";msg.innerHTML='<div class="err">'+t(k)+'</div>';DATA=null;LAST=null;$("#out").classList.add("hide")}
@@ -346,10 +361,12 @@ var drop=$("#drop"),inp=$("#file");
 drop.onclick=function(){inp.click()};drop.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();inp.click()}};
 ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});
 ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("over")})});
-function readFile(f){if(!f)return;var r=new FileReader();r.onload=function(){handle(new Uint8Array(r.result))};r.readAsArrayBuffer(f)}
+function readFile(f){if(!f)return;var r=new FileReader();r.onload=function(){handle(new Uint8Array(r.result),f.name)};r.readAsArrayBuffer(f)}
 drop.addEventListener("drop",function(e){readFile(e.dataTransfer.files[0])});inp.onchange=function(){readFile(inp.files[0])};
 $("#sample").onclick=function(){fetch("AWS-Infrastructure-Planner-template.xlsx").then(function(r){return r.arrayBuffer()}).then(function(b){handle(new Uint8Array(b))}).catch(function(){$("#msg").innerHTML='<div class="err">'+t("e_read")+'</div>'})};
-var rg=$("#reg");if(TALLY_REG){rg.href=TALLY_REG}else{rg.classList.add("hide")}
+var rg=$("#reg");rg.removeAttribute("target");rg.href="start.html";
+if(API&&TOK){fetch(API+"/api/me?t="+encodeURIComponent(TOK)).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.lead){ME=j.lead;rg.classList.add("hide");var n=document.createElement("div");n.className="note";n.style.margin="8px 0";n.textContent=t("hi")+" "+j.lead.name+" · "+j.lead.company;rg.parentNode.insertBefore(n,rg)}}).catch(function(){})}
+else if(!TOK){}
 applyLang();
 window.__calc={calc:calc,parseWb:parseWb};
 })();

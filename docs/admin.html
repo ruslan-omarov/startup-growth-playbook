@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Заявки · AWS Startup Assessment</title>
+<style>
+:root{--navy:#07264A;--blue:#0069C8;--sky:#03A9F4;--pale:#F0F7FF;--line:#CFE4FA;--mut:#4A6A8F}
+*{box-sizing:border-box}body{margin:0;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--pale);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px}header small{color:#9CC7F0}
+main{max-width:1200px;margin:0 auto;padding:24px}
+input,select,textarea,button{font:inherit}
+.login{max-width:420px;margin:80px auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.login input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin:12px 0}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer}
+.btn.line{background:#fff;color:var(--blue);border:1.5px solid var(--line)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.bar input,.bar select{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:26px}.kpi span{color:var(--mut);font-size:13px}
+.tw{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #E6F0FB;vertical-align:top}
+th{background:#F7FBFF;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+tr.row{cursor:pointer}tr.row:hover{background:#F4FAFF}
+.tag{display:inline-block;background:#E0F1FF;color:#064F8F;border-radius:999px;padding:2px 9px;font-size:12px;margin:1px 2px 1px 0;font-weight:600}
+.st{font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px;background:#EEF3F8}
+.st.new{background:#FFF1D6;color:#8A5A00}.st.contacted{background:#E0F1FF;color:#064F8F}.st.meeting{background:#E3F6EC;color:#0A6A3E}.st.won{background:#C9F0DA;color:#075E35}.st.lost{background:#F3E4E7;color:#8A2B3D}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
+.panel h2{margin:0 0 12px}.kv{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;font-size:14px}.kv dt{color:var(--mut)}.kv dd{margin:0;word-break:break-word}
+textarea{width:100%;min-height:80px;padding:10px;border:1.5px solid var(--line);border-radius:10px}
+.err{color:#B3263E;font-weight:600;margin-top:8px}.hide{display:none}
+</style>
+</head>
+<body>
+<header><div><h1>Заявки AWS Startup Assessment</h1><small>Только для эксперта</small></div><div><button class="btn line" id="out" type="button" style="display:none">Выйти</button></div></header>
+<main>
+<div class="login" id="login"><h2 style="margin:0">Вход</h2><p style="color:var(--mut);margin:6px 0 0">Введите токен администратора. Он хранится только в этой вкладке.</p><input id="tok" type="password" autocomplete="off" placeholder="Токен"><button class="btn" id="go" type="button">Войти</button><div class="err" id="lerr"></div></div>
+<div id="app" class="hide">
+ <div class="kpi" id="kpi"></div>
+ <div class="bar"><input id="q" placeholder="Поиск: компания, имя, почта"><select id="ft"><option value="">Все теги</option></select><select id="fs"><option value="">Все статусы</option><option value="new">new</option><option value="contacted">contacted</option><option value="meeting">meeting</option><option value="won">won</option><option value="lost">lost</option></select><button class="btn line" id="rf" type="button">Обновить</button><button class="btn" id="csv" type="button">Скачать CSV</button></div>
+ <div class="tw"><table><thead><tr><th>Дата</th><th>Компания</th><th>Контакт</th><th>Стадия</th><th>Теги</th><th>Расчёты</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <div class="panel hide" id="det"></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var API=(window.CFG&&window.CFG.API)||"";var $=function(s){return document.querySelector(s)};
+var TOK="";try{TOK=sessionStorage.getItem("adm")||""}catch(e){}
+var ALL=[];
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function H(){return {Authorization:"Bearer "+TOK}}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({},H(),opt.headers||{});return fetch(API+path,opt)}
+function login(){TOK=$("#tok").value.trim()||TOK;api("/api/admin/leads").then(function(r){if(r.status===401)throw new Error("Неверный токен");if(!r.ok)throw new Error("Ошибка сервера");return r.json()}).then(function(j){try{sessionStorage.setItem("adm",TOK)}catch(e){}$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#out").style.display="";ALL=j.leads;draw()}).catch(function(e){$("#lerr").textContent=e.message||"Не удалось войти"})}
+$("#go").onclick=login;$("#tok").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
+$("#out").onclick=function(){try{sessionStorage.removeItem("adm")}catch(e){}location.reload()};
+$("#rf").onclick=function(){api("/api/admin/leads").then(function(r){return r.json()}).then(function(j){ALL=j.leads;draw()})};
+["q","ft","fs"].forEach(function(id){$("#"+id).addEventListener("input",draw)});
+function tags(l){return (l.tags||"").split(",").filter(Boolean)}
+function draw(){
+ var q=$("#q").value.toLowerCase(),ft=$("#ft").value,fs=$("#fs").value;
+ var set={};ALL.forEach(function(l){tags(l).forEach(function(t){set[t]=1})});
+ var sel=$("#ft"),cur=sel.value;while(sel.options.length>1)sel.remove(1);Object.keys(set).sort().forEach(function(t){var o=el("option",t);o.value=t;sel.appendChild(o)});sel.value=cur;
+ var rows=ALL.filter(function(l){return (!q||(l.company+" "+l.name+" "+l.email).toLowerCase().indexOf(q)>=0)&&(!ft||tags(l).indexOf(ft)>=0)&&(!fs||l.status===fs)});
+ var k=$("#kpi");k.textContent="";[["Всего",ALL.length],["Новые",ALL.filter(function(l){return l.status==="new"}).length],["Хотят разбор",ALL.filter(function(l){return l.consult==="yes"}).length],["С расчётом",ALL.filter(function(l){return l.estimates>0}).length]].forEach(function(x){var d=el("div");d.appendChild(el("b",x[1]));d.appendChild(el("span",x[0]));k.appendChild(d)});
+ var tb=$("#tb");tb.textContent="";
+ rows.forEach(function(l){var tr=el("tr",null,"row");tr.appendChild(el("td",(l.created_at||"").slice(0,16)));
+  var c=el("td");c.appendChild(el("b",l.company));tr.appendChild(c);
+  var ct=el("td",l.name);ct.appendChild(el("br"));ct.appendChild(el("span",l.email));if(l.telegram){ct.appendChild(el("br"));ct.appendChild(el("span",l.telegram))}tr.appendChild(ct);
+  tr.appendChild(el("td",(l.stage||"")+(l.product?" · "+l.product:"")));
+  var tg=el("td");tags(l).forEach(function(t){tg.appendChild(el("span",t,"tag"))});tr.appendChild(tg);
+  tr.appendChild(el("td",String(l.estimates||0)));
+  var st=el("td");st.appendChild(el("span",l.status,"st "+l.status));tr.appendChild(st);
+  tr.onclick=function(){open_(l.id)};tb.appendChild(tr)});
+ if(!rows.length){var tr0=el("tr");var td=el("td","Пока нет заявок");td.colSpan=7;tr0.appendChild(td);tb.appendChild(tr0)}
+}
+function open_(id){
+ api("/api/admin/lead?id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(j){
+  var d=$("#det");d.textContent="";d.classList.remove("hide");var L=j.lead,A={};try{A=JSON.parse(L.answers||"{}")}catch(e){}
+  d.appendChild(el("h2",L.company+" · "+L.name));
+  var dl=el("dl",null,"kv");
+  [["Почта",L.email],["Telegram",L.telegram],["Сайт",L.website],["Страна",L.country],["Команда",L.team],["Стадия",L.stage],["Продукт",L.product],["Выручка/пользователи",A.revenue],["Где работает",A.infra],["Использует AWS",A.aws],["Расходы на облако",A.spend],["LLM",A.llm],["GPU",A.gpu],["Activate",A.activate],["Inception",A.inception],["Акселератор/фонд",A.backed],["Чем помочь",(A.help||[]).join(", ")],["Разбор с экспертом",L.consult],["Теги",L.tags],["Язык",L.lang],["Создано (UTC)",L.created_at],["ID (личная ссылка ?t=)",L.id]].forEach(function(p){if(p[1]==null||p[1]==="")return;dl.appendChild(el("dt",p[0]));dl.appendChild(el("dd",String(p[1])))});
+  d.appendChild(dl);
+  d.appendChild(el("h3","Расчёты"));
+  if(!j.estimates.length)d.appendChild(el("p","Пока нет","note"));
+  j.estimates.forEach(function(e){var p=el("div");p.style.cssText="margin:6px 0;padding:10px;border:1px solid #E6F0FB;border-radius:10px";
+   p.appendChild(el("span",e.created_at+" · "+e.region+" · эко $"+e.eco+" · баланс $"+e.bal+" · перф $"+e.perf+" в месяц "));
+   if(e.has_file){var b=el("button","Скачать файл","btn line");b.type="button";b.onclick=function(){dlFile(e.id,e.file_name)};p.appendChild(b)}
+   d.appendChild(p)});
+  d.appendChild(el("h3","Работа с заявкой"));
+  var s=el("select");["new","contacted","meeting","won","lost"].forEach(function(v){var o=el("option",v);o.value=v;if(v===L.status)o.selected=true;s.appendChild(o)});
+  var ta=el("textarea");ta.value=L.note||"";ta.placeholder="Заметка";
+  var sv=el("button","Сохранить","btn");sv.type="button";sv.style.marginTop="8px";
+  sv.onclick=function(){api("/api/admin/lead",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:L.id,status:s.value,note:ta.value})}).then(function(r){sv.textContent=r.ok?"Сохранено":"Ошибка";$("#rf").click()})};
+  d.appendChild(s);d.appendChild(el("br"));d.appendChild(ta);d.appendChild(sv);d.scrollIntoView({behavior:"smooth"})})}
+function dlFile(id,name){api("/api/admin/file?id="+id).then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name||"estimate.xlsx";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)})}
+$("#csv").onclick=function(){api("/api/admin/export").then(function(r){return r.blob()}).then(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="leads.csv";a.click()})};
+if(TOK){login()}
+})();
+</script>
+</body>
+</html>

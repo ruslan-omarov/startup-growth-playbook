@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWS Startup Assessment</title>
+<meta name="description" content="Короткая анкета: 3 минуты, один вопрос на экран. Получите личную ссылку и оценку стоимости инфраструктуры на AWS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#07264A;--navy2:#0B3566;--blue:#0069C8;--sky:#03A9F4;--ice:#7CC2FD;--pale:#F0F7FF;--line:#CFE4FA;--ink:#07264A;--mut:#4A6A8F;--ok:#0E9F6E;--bad:#C2304A}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--navy);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(1200px 700px at 80% -10%,#0B4C96 0,transparent 60%),radial-gradient(900px 600px at 0% 100%,#0069C8 0,transparent 55%),var(--navy)}
+.bg i{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;animation:drift 20s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:420px;height:420px;background:#03A9F4;right:-120px;top:20%}
+.bg i:nth-child(2){width:360px;height:360px;background:#2447D6;left:-100px;top:-80px;animation-delay:-8s}
+@keyframes drift{to{transform:translate3d(40px,30px,0) scale(1.15)}}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 10%,transparent 70%)}
+#pb{position:fixed;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--sky),#9ED7FF);z-index:30;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.bar a{color:#CFE6FF;text-decoration:none;font-weight:600;font-size:14px}
+.lang{display:flex;gap:6px}.lang button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}.lang button.on{background:#fff;color:var(--navy)}
+main{position:relative;z-index:5;min-height:100%;display:grid;place-items:center;padding:84px 24px 110px}
+.stage{width:100%;max-width:1040px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:860px){.stage{grid-template-columns:1fr;gap:20px}.art{order:-1;max-width:220px;margin:0 auto}}
+.in-r{animation:inr .5s cubic-bezier(.2,.7,.2,1) both}.in-l{animation:inl .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inr{from{opacity:0;transform:translateX(46px)}}@keyframes inl{from{opacity:0;transform:translateX(-46px)}}
+.qn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--ice);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.qn b{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:9px;background:rgba(124,194,253,.18);color:#fff}
+h1,h2{color:#fff;margin:0 0 12px;letter-spacing:-.025em;line-height:1.1}
+h2{font-size:clamp(28px,4.6vw,46px);font-weight:800}
+h1{font-size:clamp(34px,6vw,64px);font-weight:800}
+h1 span{background:linear-gradient(90deg,#fff,#9ED7FF 60%,#03A9F4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.why{color:#B9DDFE;font-size:clamp(15px,1.8vw,18px);margin:0 0 24px;max-width:560px}
+.ex{display:inline-flex;gap:8px;align-items:center;color:#9CC7F0;font-size:13.5px;margin:-8px 0 20px}
+.ex em{font-style:normal;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.28);border-radius:10px;padding:4px 10px;color:#fff}
+.field{width:100%;max-width:560px;background:transparent;border:0;border-bottom:3px solid rgba(255,255,255,.3);color:#fff;font:600 clamp(22px,3.2vw,32px) Montserrat,system-ui;padding:8px 0 12px;outline:0;transition:border-color .25s}
+.field::placeholder{color:rgba(255,255,255,.35)}.field:focus{border-color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;max-width:560px}
+.chips button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#E5F2FF;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;cursor:pointer;transition:background .2s,transform .15s}
+.chips button:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.opts{display:grid;gap:10px;max-width:560px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.22);color:#fff;border-radius:16px;padding:14px 18px;cursor:pointer;font-size:17px;font-weight:600;transition:background .2s,border-color .2s,transform .15s}
+.opt:hover{background:rgba(255,255,255,.14);transform:translateX(5px)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:13px;font-weight:800}
+.opt small{display:block;font-weight:500;color:#B9DDFE;font-size:13px;margin-top:2px}
+.opt.sel{background:rgba(3,169,244,.28);border-color:var(--sky)}.opt.sel .k{background:var(--sky);border-color:var(--sky);color:var(--navy)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px}
+.yn .opt{justify-content:center;font-size:20px}.yn .opt:hover{transform:translateY(-3px)}
+.grp{display:grid;gap:12px;max-width:600px}
+.gr{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);border-radius:16px;padding:12px 16px;color:#fff;font-weight:600;font-size:16px}
+.seg{display:flex;gap:6px;flex:none}.seg button{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:14px}.seg button.sel{background:var(--sky);border-color:var(--sky);color:var(--navy)}
+.go{display:flex;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#25B8FF,var(--sky));color:var(--navy);font-weight:800;padding:14px 26px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font-size:17px;box-shadow:0 10px 30px rgba(3,169,244,.35);transition:transform .2s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(3,169,244,.5)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.hintk{color:#9CC7F0;font-size:13px}.hintk kbd{background:rgba(255,255,255,.12);border-radius:6px;padding:2px 7px;font:700 12px Montserrat}
+.err{color:#FFB4C2;font-weight:600;font-size:14.5px;margin-top:12px;min-height:20px}
+.art{position:relative;aspect-ratio:1;width:100%;max-width:380px;justify-self:center}
+.art svg{width:100%;height:100%;overflow:visible}
+.float{animation:flt 5s ease-in-out infinite}@keyframes flt{50%{transform:translateY(-10px)}}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;color:#B9DDFE;font-size:13px;background:linear-gradient(0deg,rgba(7,38,74,.9),transparent)}
+.nav button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer}
+.nav button[disabled]{opacity:.3;cursor:default}
+.rev{display:grid;gap:8px;max-width:600px;margin:0 0 20px}
+.rev div{display:flex;justify-content:space-between;gap:16px;background:rgba(255,255,255,.07);border-radius:12px;padding:9px 14px;font-size:14.5px;color:#DCEEFF}
+.rev b{color:#fff;text-align:right;word-break:break-word}
+.cons{display:flex;gap:14px;align-items:flex-start;max-width:600px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;color:#fff;cursor:pointer;font-weight:600;font-size:15px;line-height:1.45}
+.cons input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid rgba(255,255,255,.55);border-radius:8px;margin:0;cursor:pointer;display:grid;place-items:center}
+.cons input:checked{background:var(--sky);border-color:var(--sky)}.cons input:checked::after{content:"";width:11px;height:6px;border-left:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:rotate(-45deg) translate(1px,-1px)}
+.link{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:10px 14px;max-width:560px;margin:0 0 16px;word-break:break-all;color:#fff;font-weight:600;font-size:14px}
+.note{color:#9CC7F0;font-size:13px;margin-top:14px;max-width:560px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div><div id="pb"></div>
+<div class="bar"><a href="./" id="back">← Playbook</a><div class="lang"><button id="lru" class="on" type="button">RU</button><button id="len" type="button">EN</button></div></div>
+<main><div id="stage" class="stage" aria-live="polite"></div></main>
+<div class="nav"><button id="prev" type="button">←</button><span id="cnt"></span><span class="hintk" id="kh"></span></div>
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var API=(window.CFG&&window.CFG.API)||"";var TALLY="https://tally.so/r/2jeP4A";
+var lang="ru";
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- icons ---------- */
+var IC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',send:'<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3-6.5 7-6.5s7 2.9 7 6.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.8 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6v1.5M12 16.5V18"/>',server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',cloud:'<path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5z"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',spark:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',check:'<path d="M5 13l4 4L19 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',pin:'<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'};
+function icon(n,sz,col){return '<svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="'+(col||"currentColor")+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||"")+'</svg>'}
+
+/* ---------- questions ---------- */
+function B(ru,en){return {ru:ru,en:en}}
+var Q=[
+ {id:"name",type:"text",req:1,icon:"user",t:B("Давайте знакомиться. Как вас зовут?","Let's get acquainted. What is your name?"),h:B("Имя и должность. Так мы будем обращаться к вам в результате.","Name and role, so we can address you in your results."),ex:B("Алия Нурланова, CEO","Alia Nurlanova, CEO"),ph:B("Имя и должность","Name and role")},
+ {id:"company",type:"text",req:1,icon:"building",t:B("Как называется ваша компания или проект?","What is your company or project called?"),h:B("Название, под которым вас знают клиенты.","The name your customers know you by."),ex:B("Acme Cloud","Acme Cloud"),ph:B("Название","Name")},
+ {id:"email",type:"email",req:1,icon:"mail",t:B("На какую почту прислать результат?","Which email should we send the result to?"),h:B("Пришлём личную ссылку, по ней можно вернуться к оценке. Без рассылок.","We will send a personal link to come back to your estimate. No newsletters."),ex:B("alia@acme.io","alia@acme.io"),ph:B("name@company.com","name@company.com")},
+ {id:"telegram",type:"text",req:0,icon:"send",t:B("Ваш Telegram?","Your Telegram?"),h:B("Необязательно. Так быстрее договориться о разговоре.","Optional. It makes arranging a call faster."),ex:B("@alia_nurlanova","@alia_nurlanova"),ph:B("@username","@username")},
+ {id:"website",type:"text",req:0,icon:"globe",t:B("Есть сайт или ссылка на продукт?","Do you have a website or a product link?"),h:B("Необязательно. Сайт нужен и для AWS Activate, и для NVIDIA Inception.","Optional. A website is needed for both AWS Activate and NVIDIA Inception."),ex:B("acme.io","acme.io"),ph:B("example.com","example.com")},
+ {id:"country",type:"chips",req:0,icon:"pin",t:B("В какой стране зарегистрирована компания?","Where is the company registered?"),h:B("Необязательно. От страны зависит доступ к программам и AWS Marketplace.","Optional. Your country affects program access and AWS Marketplace."),chips:["Kazakhstan","Uzbekistan","Kyrgyzstan","Georgia","Armenia","Azerbaijan","UAE","Turkey","EU","USA"],ph:B("Страна","Country")},
+ {id:"team",type:"choice",req:1,icon:"users",art:"team",t:B("Сколько человек в команде?","How many people are on the team?"),h:B("Вместе с основателями.","Founders included."),opts:[{v:"1",ru:"Только я",en:"Just me"},{v:"2-5",ru:"2–5",en:"2–5"},{v:"6-15",ru:"6–15",en:"6–15"},{v:"16+",ru:"16 и больше",en:"16 or more"}]},
+ {id:"stage",type:"choice",req:1,icon:"trend",art:"stage",t:B("На какой вы стадии?","What stage are you at?"),h:B("Выберите ближайшее описание: от этого зависит набор программ.","Pick the closest description: it determines which programs fit."),opts:[{v:"idea",ru:"Idea",en:"Idea",dru:"Проверяю гипотезы, продукта нет",den:"Testing hypotheses, no product yet"},{v:"preseed",ru:"Pre-seed",en:"Pre-seed",dru:"Прототип, первые разговоры с инвесторами",den:"Prototype, first investor talks"},{v:"mvp",ru:"MVP",en:"MVP",dru:"Есть работающая версия и первые пользователи",den:"A working version and first users"},{v:"seed",ru:"Seed",en:"Seed",dru:"Привлечены инвестиции, растёт команда",den:"Raised funding, team is growing"},{v:"growth",ru:"Growth",en:"Growth",dru:"Стабильная выручка, масштабирование",den:"Steady revenue, scaling up"}]},
+ {id:"revenue",type:"yesno",req:1,icon:"coin",art:"yn",t:B("Есть уже выручка или пользователи?","Do you already have revenue or users?"),h:B("Хватит и бесплатных пользователей.","Free users count too.")},
+ {id:"product",type:"choice",req:1,icon:"code",art:"icon",t:B("Что вы строите?","What are you building?"),h:B("Выберите основной тип продукта.","Pick the main product type."),opts:[{v:"SaaS",ru:"SaaS",en:"SaaS"},{v:"Marketplace",ru:"Маркетплейс",en:"Marketplace"},{v:"FinTech",ru:"FinTech",en:"FinTech"},{v:"EdTech",ru:"EdTech",en:"EdTech"},{v:"HealthTech",ru:"HealthTech",en:"HealthTech"},{v:"AI",ru:"AI-продукт",en:"AI product"},{v:"Other",ru:"Другое",en:"Other"}]},
+ {id:"infra",type:"chips",req:0,icon:"server",t:B("Где сейчас работает ваш продукт?","Where does your product run today?"),h:B("Необязательно. Выберите или напишите свой вариант.","Optional. Pick one or type your own."),ex:B("Hetzner + Cloudflare","Hetzner + Cloudflare"),chips:["AWS","Hetzner","DigitalOcean","Google Cloud","Azure","Railway","Vercel","Own servers"],ph:B("Где работает продукт","Where it runs")},
+ {id:"aws",type:"yesno",req:1,icon:"cloud",art:"yn",t:B("Вы уже пользуетесь AWS?","Do you already use AWS?"),h:B("Даже один тестовый аккаунт считается.","Even a single test account counts.")},
+ {id:"spend",type:"choice",req:1,icon:"coin",art:"spend",t:B("Сколько тратите на облако в месяц?","What do you spend on cloud per month?"),h:B("Приблизительно, по всем провайдерам вместе.","Roughly, across all providers."),opts:[{v:"0",ru:"Пока ничего",en:"Nothing yet"},{v:"500",ru:"До $500",en:"Up to $500"},{v:"2k",ru:"$500 – $2 000",en:"$500 – $2,000"},{v:"10k",ru:"Больше $2 000",en:"Over $2,000"}]},
+ {id:"llm",type:"yesno",req:1,icon:"spark",art:"yn",t:B("Используете языковые модели (LLM)?","Do you use large language models (LLMs)?"),h:B("Например, Claude, GPT, Gemini или открытые модели.","For example Claude, GPT, Gemini or open models.")},
+ {id:"gpu",type:"yesno",req:1,icon:"chip",art:"yn",skip:function(a){return a.llm==="no"&&a.product!=="AI"},t:B("Нужны ли вам собственные GPU?","Do you need your own GPUs?"),h:B("Большинству приложений хватает API моделей. GPU нужны для обучения и собственного хостинга моделей.","Most apps are fine with model APIs. GPUs are for training and self-hosting models.")},
+ {id:"programs",type:"group",req:1,icon:"flag",t:B("Что из этого у вас уже было?","Which of these have you already had?"),h:B("Так мы не будем советовать то, что вы уже прошли.","So we do not suggest what you have already done."),rows:[{id:"activate",ru:"AWS Activate Credits",en:"AWS Activate Credits"},{id:"inception",ru:"NVIDIA Inception",en:"NVIDIA Inception"},{id:"backed",ru:"Акселератор или фонд",en:"Accelerator or fund"}]},
+ {id:"help",type:"multi",req:1,icon:"target",art:"help",t:B("Чем вам помочь?","How can we help?"),h:B("Можно выбрать несколько. Нажмите «Дальше», когда будете готовы.","Choose as many as you like, then press Next."),opts:[{v:"credits",ru:"Кредиты AWS Activate",en:"AWS Activate credits"},{v:"inception",ru:"NVIDIA Inception",en:"NVIDIA Inception"},{v:"architecture",ru:"Оценка архитектуры",en:"Architecture review"},{v:"cost",ru:"Оптимизация расходов",en:"Cost optimization"},{v:"aiml",ru:"AI/ML архитектура",en:"AI/ML architecture"},{v:"migration",ru:"Миграция в AWS",en:"Migration to AWS"},{v:"devops",ru:"DevOps и безопасность",en:"DevOps and security"}]},
+ {id:"consult",type:"choice",req:1,icon:"chat",art:"icon",t:B("Хотите разобрать результат с экспертом?","Would you like to review the result with an expert?"),h:B("Это бесплатный разговор, без обязательств.","A free conversation, no strings attached."),opts:[{v:"yes",ru:"Да, хочу",en:"Yes, please"},{v:"later",ru:"Возможно, позже",en:"Maybe later"},{v:"study",ru:"Пока только изучаю материалы",en:"Just studying the materials"}]}
+];
+var STR={ru:{start:"Начать",time:"Это займёт около трёх минут.",wel:"Короткая анкета: ответьте на несколько вопросов и получите личную ссылку и оценку стоимости вашей инфраструктуры на AWS.",next:"Дальше",ok:"OK",press:"нажмите Enter",req:"Ответьте, чтобы продолжить.",bad_email:"Проверьте адрес почты.",more:"Можно выбрать несколько.",q:"Вопрос",of:"из",review:"Проверьте и отправьте",revh:"Согласие нужно, чтобы мы могли с вами связаться.",cons:"Согласен на обработку контактных данных и на то, что со мной свяжутся по вопросам AWS.",send:"Отправить",sending:"Отправляем…",thx:"Готово!",thxh:"Мы получили вашу анкету. Это ваша личная ссылка: сохраните её, чтобы вернуться к оценке.",copy:"Скопировать",copied:"Скопировано",calc:"Посчитать инфраструктуру",tpl:"Скачать шаблон",fail:"Не удалось отправить анкету. Попробуйте ещё раз или заполните запасную форму.",tally:"Запасная форма",skip:"Пропустить",no_api:"Сервер ещё не подключён. Заполните запасную форму.",yes:"Да",no:"Нет",ns:"Не знаю",kh:"Enter — дальше, 1–9 — выбор",priv:"Данные хранятся у организатора и используются только для связи по теме AWS."},
+en:{start:"Start",time:"It takes about three minutes.",wel:"A short questionnaire: answer a few questions and get a personal link and a cost estimate for your AWS infrastructure.",next:"Next",ok:"OK",press:"press Enter",req:"Please answer to continue.",bad_email:"Please check the email address.",more:"You can choose several.",q:"Question",of:"of",review:"Review and send",revh:"Consent is needed so we can contact you.",cons:"I agree to the processing of my contact details and to being contacted about AWS.",send:"Send",sending:"Sending…",thx:"Done!",thxh:"We received your answers. This is your personal link: keep it to return to your estimate.",copy:"Copy",copied:"Copied",calc:"Calculate infrastructure",tpl:"Download template",fail:"Could not send the form. Try again or use the backup form.",tally:"Backup form",skip:"Skip",no_api:"The server is not connected yet. Please use the backup form.",yes:"Yes",no:"No",ns:"Not sure",kh:"Enter to continue, 1–9 to choose",priv:"Data is kept by the organizer and used only to get in touch about AWS."}};
+function T(k){return STR[lang][k]||k}
+function L(o){return o?(o[lang]||o.ru):""}
+function OL(o){return o[lang]||o.ru}
+
+/* ---------- state ---------- */
+var A=store.get("draft")||{},idx=-1,dir="r",done=false;
+if(!Array.isArray(A.help))A.help=[];
+function active(){return Q.filter(function(q){return !(q.skip&&q.skip(A))})}
+function save(){var c={};Object.keys(A).forEach(function(k){if(k!=="consent")c[k]=A[k]});store.set("draft",c)}
+
+/* ---------- art ---------- */
+function ring(n){return '<svg viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25B8FF"/><stop offset="1" stop-color="#0069C8"/></linearGradient></defs><circle cx="160" cy="160" r="150" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="4 10"><animateTransform attributeName="transform" type="rotate" from="0 160 160" to="360 160 160" dur="60s" repeatCount="indefinite"/></circle><circle cx="160" cy="160" r="112" fill="url(#g1)" opacity=".9" class="float"/><circle cx="160" cy="160" r="112" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><g transform="translate(110 110) scale(4.2)" class="float" style="color:#fff">'+n+'</g><circle cx="52" cy="70" r="8" fill="#7CC2FD" class="float" style="animation-delay:-1s"/><circle cx="276" cy="238" r="12" fill="#03A9F4" opacity=".7" class="float" style="animation-delay:-2s"/><circle cx="262" cy="64" r="5" fill="#fff" opacity=".8" class="float" style="animation-delay:-3s"/></svg>'}
+function iconArt(name){return ring('<g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(IC[name]||IC.cloud)+'</g>')}
+function artFor(q){
+ var v=A[q.id];
+ if(q.art==="stage"){var ord=["idea","preseed","mvp","seed","growth"],i=ord.indexOf(v),h='<svg viewBox="0 0 320 320" aria-hidden="true">';
+  for(var k=0;k<5;k++){var ht=50+k*42,on=i>=0&&k<=i;h+='<rect x="'+(24+k*58)+'" y="'+(270-ht)+'" width="46" height="'+ht+'" rx="12" fill="'+(on?"#25B8FF":"rgba(255,255,255,.14)")+'" style="transition:fill .4s"/>'}
+  if(i>=0)h+='<g transform="translate('+(24+i*58+23)+' '+(270-(50+i*42)-34)+')"><circle r="16" fill="#fff"/><g transform="translate(-9 -9) scale(.75)" style="color:#0069C8">'+icon("rocket"==="x"?"":"spark",24,"#0069C8")+'</g></g>';
+  return h+'<path d="M24 290h280" stroke="rgba(255,255,255,.3)" stroke-width="2"/></svg>'}
+ if(q.art==="spend"){var o=["0","500","2k","10k"],j=o.indexOf(v),h2='<svg viewBox="0 0 320 320" aria-hidden="true"><path d="M50 240a110 110 0 0 1 220 0" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="26" stroke-linecap="round"/>';
+  var frac=j<0?0.04:(j+1)/4;h2+='<path d="M50 240a110 110 0 0 1 220 0" fill="none" stroke="#25B8FF" stroke-width="26" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(1-frac).toFixed(3)+'" style="transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)"/>';
+  return h2+'<g transform="translate(130 180) scale(2.6)" style="color:#fff">'+icon("coin",24,"#fff")+'</g></svg>'}
+ if(q.art==="team"){var n={"1":1,"2-5":4,"6-15":9,"16+":15}[v]||1,hh='<svg viewBox="0 0 320 320" aria-hidden="true">';
+  for(var p=0;p<15;p++){var cx=60+(p%5)*50,cy=90+Math.floor(p/5)*70,on2=p<n;hh+='<g style="transition:opacity .4s;opacity:'+(on2?1:.16)+'"><circle cx="'+cx+'" cy="'+(cy-10)+'" r="13" fill="#fff"/><path d="M'+(cx-20)+' '+(cy+26)+'c0-14 9-22 20-22s20 8 20 22z" fill="#25B8FF"/></g>'}
+  return hh+'</svg>'}
+ if(q.art==="yn"){var on3=v==="yes",no3=v==="no";return ring(on3?'<path d="M5 13l4 4L19 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>':no3?'<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>':'<g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(IC[q.icon]||IC.cloud)+'</g>')}
+ if(q.art==="help"){var sel=A.help||[],h3='<svg viewBox="0 0 320 320" aria-hidden="true">';
+  q.opts.forEach(function(o,i){var on=sel.indexOf(o.v)>=0,a=-Math.PI/2+i*(2*Math.PI/q.opts.length),x=160+Math.cos(a)*105,y=160+Math.sin(a)*105;h3+='<line x1="160" y1="160" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+(on?"#7CC2FD":"rgba(255,255,255,.12)")+'" stroke-width="3"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?22:15)+'" fill="'+(on?"#25B8FF":"rgba(255,255,255,.18)")+'" style="transition:all .4s"/>'});
+  return h3+'<circle cx="160" cy="160" r="40" fill="url(#g1)"/><g transform="translate(142 142) scale(1.5)">'+'<g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round">'+IC.target+'</g></g></svg>'}
+ return iconArt(q.icon)
+}
+
+/* ---------- render ---------- */
+var stage=$("#stage");
+function setProgress(){var vis=active(),pos=idx<0?0:Math.min(vis.length,vis.indexOf(Q[idx])+1);if(done)pos=vis.length+1;$("#pb").style.width=(done?100:(pos/(vis.length+1)*100))+"%";
+ $("#cnt").textContent=(idx>=0&&idx<Q.length&&!done)?(T("q")+" "+pos+" "+T("of")+" "+vis.length):"";$("#prev").disabled=idx<0||done;$("#kh").textContent=done?"":T("kh")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function animCls(){return reduce?"":(dir==="r"?"in-r":"in-l")}
+function renderWelcome(){
+ stage.className="stage";stage.innerHTML='<div class="'+animCls()+'"><p class="qn"><b>AWS</b> Startup Assessment</p><h1><span>'+(lang==="ru"?"Расскажите о стартапе":"Tell us about your startup")+'</span></h1><p class="why">'+T("wel")+'</p><div class="go"><button class="btn" id="st" type="button">'+T("start")+' '+icon("check",20,"#07264A")+'</button><span class="hintk">'+T("time")+' <kbd>Enter</kbd></span></div><p class="note">'+T("priv")+'</p></div><div class="art '+animCls()+'">'+iconArt("cloud")+'</div>';
+ $("#st").onclick=function(){go(0)};$("#st").focus();setProgress()}
+function opts(q){var h='<div class="'+(q.type==="yesno"?"yn":"opts")+'" role="group">';
+ var list=q.type==="yesno"?[{v:"yes",ru:T("yes"),en:T("yes")},{v:"no",ru:T("no"),en:T("no")}]:q.opts;
+ list.forEach(function(o,i){var sel=q.type==="multi"?(A.help||[]).indexOf(o.v)>=0:A[q.id]===o.v;var d=lang==="ru"?o.dru:o.den;
+  h+='<button type="button" class="opt'+(sel?" sel":"")+'" data-v="'+esc(o.v)+'"><span class="k">'+(q.type==="multi"?(sel?"✓":String(i+1)):String(i+1))+'</span><span>'+esc(OL(o))+(d?'<small>'+esc(d)+'</small>':'')+'</span></button>'});
+ return h+'</div>'}
+function renderQ(){
+ var q=Q[idx],vis=active(),n=vis.indexOf(q)+1;
+ var body='<div class="'+animCls()+'"><div class="qn"><b>'+n+'</b>'+icon("check",14,"#7CC2FD").replace(/.*/,"")+'<span>'+T("q")+'</span></div><h2>'+esc(L(q.t))+'</h2><p class="why">'+esc(L(q.h))+'</p>';
+ if(q.ex)body+='<div class="ex">'+(lang==="ru"?"Например:":"For example:")+' <em>'+esc(L(q.ex))+'</em></div>';
+ if(q.type==="text"||q.type==="email"||q.type==="chips"){body+='<input class="field" id="in" type="'+(q.type==="email"?"email":"text")+'" autocomplete="'+(q.type==="email"?"email":"off")+'" placeholder="'+esc(L(q.ph))+'" value="'+esc(A[q.id]||"")+'" maxlength="200" aria-label="'+esc(L(q.t))+'">';
+  if(q.chips)body+='<div class="chips">'+q.chips.map(function(c){return '<button type="button" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")+'</div>'}
+ else if(q.type==="group"){body+='<div class="grp">'+q.rows.map(function(r){return '<div class="gr"><span>'+esc(OL(r))+'</span><div class="seg" data-r="'+r.id+'">'+["yes","no","unk"].map(function(v){return '<button type="button" data-v="'+v+'" class="'+(A[r.id]===v?"sel":"")+'">'+T(v==="yes"?"yes":v==="no"?"no":"ns")+'</button>'}).join("")+'</div></div>'}).join("")+'</div>'}
+ else body+=opts(q);
+ body+='<div class="err" id="err" role="alert"></div>';
+ var needBtn=!(q.type==="choice"||q.type==="yesno");
+ body+='<div class="go">'+(needBtn?'<button class="btn" id="ok" type="button">'+T("ok")+' '+icon("check",20,"#07264A")+'</button><span class="hintk">'+T("press")+' <kbd>Enter ↵</kbd></span>':'')+(!q.req&&needBtn?'<button class="btn ghost" id="sk" type="button">'+T("skip")+'</button>':'')+'</div></div>';
+ stage.className="stage";stage.innerHTML=body+'<div class="art '+animCls()+'" id="art">'+artFor(q)+'</div>';
+ var inp=$("#in");if(inp){setTimeout(function(){inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length)}catch(e){}},reduce?0:350)}
+ setProgress();
+}
+function refreshArt(){var q=Q[idx],a=$("#art");if(a&&q)a.innerHTML=artFor(q)}
+function err(m){var e=$("#err");if(e)e.textContent=m||""}
+function valid(q){
+ if(q.type==="text"||q.type==="chips"||q.type==="email"){var v=($("#in").value||"").trim();A[q.id]=v;if(!v){if(q.req){err(T("req"));return false}return true}
+  if(q.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err(T("bad_email"));return false}return true}
+ if(q.type==="group"){for(var i=0;i<q.rows.length;i++){if(!A[q.rows[i].id]){err(T("req"));return false}}return true}
+ if(q.type==="multi"){if(!A.help.length){err(T("req"));return false}return true}
+ if(!A[q.id]){err(T("req"));return false}return true}
+function go(i){dir="r";idx=i;Q[idx].skip&&Q[idx].skip(A)?go(idx+1):renderQ()}
+function next(){
+ if(idx<0){go(0);return}
+ var q=Q[idx];if(!valid(q))return;save();
+ var vis=active(),p=vis.indexOf(q);
+ if(p>=vis.length-1){idx=Q.length;dir="r";renderReview()}else{dir="r";idx=Q.indexOf(vis[p+1]);renderQ()}
+}
+function prev(){
+ if(done)return;
+ if(idx===Q.length){var vis=active();dir="l";idx=Q.indexOf(vis[vis.length-1]);renderQ();return}
+ if(idx<=0){idx=-1;dir="l";renderWelcome();return}
+ var vis2=active(),p=vis2.indexOf(Q[idx]);dir="l";idx=Q.indexOf(vis2[Math.max(0,p-1)]);renderQ()}
+function pickOpt(v){
+ var q=Q[idx];
+ if(q.type==="multi"){var i=A.help.indexOf(v);if(i>=0)A.help.splice(i,1);else A.help.push(v);stage.querySelectorAll(".opt").forEach(function(b,k){var on=A.help.indexOf(b.getAttribute("data-v"))>=0;b.classList.toggle("sel",on);b.querySelector(".k").textContent=on?"✓":String(k+1)});refreshArt();err("");return}
+ A[q.id]=v;stage.querySelectorAll(".opt").forEach(function(b){b.classList.toggle("sel",b.getAttribute("data-v")===v)});refreshArt();save();
+ setTimeout(next,reduce?0:330)}
+stage.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.id==="ok"){next();return}if(b.id==="sk"){var q=Q[idx];A[q.id]="";next();return}
+ if(b.classList.contains("opt")){pickOpt(b.getAttribute("data-v"));return}
+ if(b.hasAttribute("data-c")){var i=$("#in");i.value=b.getAttribute("data-c");i.focus();return}
+ var seg=b.closest(".seg");if(seg){var r=seg.getAttribute("data-r");A[r]=b.getAttribute("data-v");seg.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x===b)});err("");save();return}
+});
+document.addEventListener("keydown",function(e){
+ var tag=(e.target.tagName||"");
+ if(e.key==="Enter"&&!/BUTTON|TEXTAREA|A/.test(tag)&&!done){e.preventDefault();if(idx===Q.length){return}next();return}
+ if(/INPUT|TEXTAREA/.test(tag))return;
+ var n=parseInt(e.key,10);if(n&&idx>=0&&idx<Q.length){var q=Q[idx];var list=q.type==="yesno"?[{v:"yes"},{v:"no"}]:q.opts;if(list&&list[n-1])pickOpt(list[n-1].v)}
+});
+$("#prev").onclick=prev;
+
+/* ---------- review + submit ---------- */
+function label(q,v){if(!q.opts)return v;var o=q.opts.filter(function(x){return x.v===v})[0];return o?OL(o):v}
+function renderReview(){
+ var rows="";Q.forEach(function(q){if(q.skip&&q.skip(A))return;var v;
+  if(q.type==="group"){v=q.rows.map(function(r){return OL(r)+": "+(A[r.id]?T(A[r.id]==="yes"?"yes":A[r.id]==="no"?"no":"ns"):"-")}).join("; ")}
+  else if(q.type==="multi"){v=(A.help||[]).map(function(x){return label(q,x)}).join(", ")}
+  else if(q.type==="yesno"){v=A[q.id]?T(A[q.id]):""}
+  else v=label(q,A[q.id]);
+  if(v)rows+='<div><span>'+esc(L(q.t).replace(/\?$/,""))+'</span><b>'+esc(v)+'</b></div>'});
+ stage.className="stage";
+ stage.innerHTML='<div class="'+animCls()+'"><div class="qn"><b>✓</b><span>'+T("review")+'</span></div><h2>'+T("review")+'</h2><p class="why">'+T("revh")+'</p><div class="rev">'+rows+'</div><label class="cons"><input type="checkbox" id="cons"'+(A.consent?" checked":"")+'><span>'+T("cons")+'</span></label><input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" id="err" role="alert"></div><div class="go"><button class="btn" id="sub" type="button">'+T("send")+' '+icon("send",20,"#07264A")+'</button></div></div><div class="art '+animCls()+'">'+iconArt("shield")+'</div>';
+ $("#cons").onchange=function(){A.consent=this.checked;err("")};$("#sub").onclick=submit;setProgress();$("#cnt").textContent="";
+}
+function submit(){
+ if(!A.consent){err(T("req"));return}
+ if(!API){err(T("no_api"));showFallback();return}
+ var b=$("#sub");b.disabled=true;b.firstChild.textContent=T("sending")+" ";
+ var payload={lang:lang,answers:Object.assign({},A,{website_hp:($("#hp").value||"")})};
+ var ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},15000);
+ fetch(API+"/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctl.signal}).then(function(r){clearTimeout(to);return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){
+  if(!x.ok||!x.j.id)throw new Error(x.j&&x.j.error||"fail");
+  store.set("lead",{id:x.j.id,company:A.company,name:A.name,email:A.email});try{localStorage.removeItem("draft")}catch(e){}
+  renderThanks(x.j.id)}).catch(function(){b.disabled=false;b.firstChild.textContent=T("send")+" ";err(T("fail"));showFallback()});
+}
+function showFallback(){var g=document.querySelector(".go");if(g&&!$("#fb")){var a=document.createElement("a");a.id="fb";a.className="btn ghost";a.href=TALLY;a.target="_blank";a.rel="noopener";a.textContent=T("tally");g.appendChild(a)}}
+function renderThanks(id){
+ done=true;var base=location.href.replace(/start\.html.*$/,"");var link=base+"assess.html?t="+encodeURIComponent(id);
+ stage.className="stage";
+ stage.innerHTML='<div class="'+animCls()+'"><div class="qn"><b>✓</b></div><h1><span>'+T("thx")+'</span></h1><p class="why">'+T("thxh")+'</p><div class="link"><span id="lk">'+esc(link)+'</span></div><div class="go"><button class="btn ghost" id="cp" type="button">'+T("copy")+'</button><a class="btn" href="'+esc(link)+'">'+T("calc")+' '+icon("trend",20,"#07264A")+'</a><a class="btn ghost" href="'+base+'AWS-Infrastructure-Planner-template.xlsx" download>'+T("tpl")+'</a></div></div><div class="art '+animCls()+'"><svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="112" fill="#0E9F6E"/><circle cx="160" cy="160" r="112" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3"/><path d="M110 165l36 36 66-76" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="0.8s" begin="0.2s" fill="freeze"/></path><circle cx="46" cy="74" r="8" fill="#7CC2FD" class="float"/><circle cx="278" cy="236" r="12" fill="#03A9F4" class="float" style="animation-delay:-2s"/></svg></div>';
+ $("#cp").onclick=function(){var t=$("#lk").textContent,b=this;function ok(){b.textContent=T("copied");setTimeout(function(){b.textContent=T("copy")},2000)}try{navigator.clipboard.writeText(t).then(ok,function(){})}catch(e){}};
+ setProgress();$("#prev").disabled=true;
+}
+
+/* ---------- language ---------- */
+function setLang(l){lang=l;document.documentElement.lang=l;$("#lru").classList.toggle("on",l==="ru");$("#len").classList.toggle("on",l==="en");
+ var keep=idx;if(done){var id=(store.get("lead")||{}).id;if(id)renderThanks(id)}else if(keep<0)renderWelcome();else if(keep>=Q.length)renderReview();else{var val=$("#in")?$("#in").value:null;if(val!==null&&Q[keep])A[Q[keep].id]=val;renderQ()}}
+$("#lru").onclick=function(){dir="r";setLang("ru")};$("#len").onclick=function(){dir="r";setLang("en")};
+if(/^en/i.test(navigator.language||"")&&!/\blang=ru\b/.test(location.search))lang="en";
+if(/\blang=en\b/.test(location.search))lang="en";
+setLang(lang);
+window.__w={A:A,Q:Q};
+})();
+</script>
+</body>
+</html>

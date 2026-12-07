@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Startup Growth Playbook: AWS Activate, NVIDIA Inception, Founder OS</title>
+<meta name="description" content="Бесплатный открытый плейбук для фаундеров: кредиты AWS, NVIDIA Inception, AI-native управление компанией.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#07264A;--navy2:#0B3566;--blue:#0069C8;--sky:#03A9F4;--ice:#7CC2FD;--pale:#F0F7FF;--line:#CFE4FA;--ink:#07264A;--mut:#4A6A8F;--ok:#0E9F6E;--okbg:#DDF5EA;--warn:#B76E00;--warnbg:#FFF1D0;--no:#6B7C93;--nobg:#E8EDF3;--bad:#C2304A;--r:20px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+button{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--sky),var(--blue));z-index:60}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+nav.top.solid{background:rgba(7,38,74,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+nav.top .in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--sky),var(--blue));display:inline-block;box-shadow:0 0 18px rgba(3,169,244,.6)}
+.links{display:flex;gap:6px}
+.links a{color:#CFE6FF;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.links a.on{background:rgba(3,169,244,.25);color:#fff}
+@media(max-width:760px){.links a:not(:last-child){display:none}}
+</style>
+<div id="bar"></div>
+<nav class="top" id="nav"><div class="wrap in">
+<a class="brand" href="#start"><i></i>Startup Growth Playbook</a>
+<div class="links"><a href="#navigator" data-s="navigator">Навигатор</a><a href="#calc" data-s="calc">Кредиты</a><a href="#os" data-s="os">Founder OS</a><a href="#faq" data-s="faq">Вопросы</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;background:var(--navy);color:#fff;padding:150px 0 90px;overflow:hidden;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:560px;height:560px;background:#0069C8;left:-140px;top:-120px}
+.b2{width:480px;height:480px;background:#03A9F4;right:-120px;top:-60px;animation-delay:-6s;opacity:.5}
+.b3{width:420px;height:420px;background:#2447D6;left:38%;bottom:-220px;animation-delay:-11s;opacity:.55}
+@keyframes drift{to{transform:translate3d(60px,40px,0) scale(1.15)}}
+.grid-bg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)}
+.eb{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--ice);margin:0 0 18px;display:inline-flex;gap:10px;align-items:center}
+.eb::before{content:"";width:28px;height:2px;background:var(--sky);display:inline-block}
+.hero h1{font-size:clamp(40px,7.4vw,88px);line-height:1;margin:0 0 22px;font-weight:800;letter-spacing:-.035em}
+.hero h1 span{background:linear-gradient(90deg,#fff,#9ED7FF 60%,#03A9F4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rot{font-size:clamp(18px,2.4vw,24px);color:#CFE6FF;margin:0 0 30px;min-height:2.9em;max-width:700px}
+.rot b{color:#fff;display:inline-block;transition:opacity .35s,transform .35s}
+.rot b.out{opacity:0;transform:translateY(8px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:46px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#25B8FF,var(--sky));color:var(--navy);font-weight:700;padding:15px 26px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .2s,box-shadow .25s;box-shadow:0 10px 30px rgba(3,169,244,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(3,169,244,.5)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.16);box-shadow:none}
+.btn.line{background:#fff;color:var(--blue);border:1.5px solid var(--blue);box-shadow:none}
+.btn.line:hover{background:var(--pale);box-shadow:none}
+.btn.sm{padding:10px 18px;font-size:14px;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px 20px;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat>span{font-size:13px;color:#BBD9F7}
+.disc{font-size:12.5px;color:#9CC7F0;margin-top:26px;max-width:640px}
+@media(max-width:620px){.stats{grid-template-columns:1fr}}
+.hero .rise{opacity:0;transform:translateY(26px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+</style>
+<header class="hero" id="start">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div>
+<div class="wrap">
+<p class="eb rise" style="animation-delay:.05s">Open playbook · проверено 7 декабря 2026</p>
+<h1 class="rise" style="animation-delay:.15s">Build Smarter.<br><span>Scale Faster.</span></h1>
+<p class="rot rise" style="animation-delay:.28s">Практический путь для фаундеров: <b id="rw">кредиты AWS Activate</b></p>
+<div class="cta-row rise" style="animation-delay:.4s"><a class="btn" href="#navigator">Подобрать мой путь <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="https://github.com/ruslan-omarov/startup-growth-playbook">Репозиторий на GitHub</a></div>
+<div class="stats rise" style="animation-delay:.52s">
+<div class="stat"><b><span data-n="200" data-p="до $" data-s="K">0</span></b><span>максимум кредитов Activate Portfolio</span></div>
+<div class="stat"><b><span data-n="10" data-p="7–" data-s=" дн.">0</span></b><span>рабочих дней, обычный срок ответа (ориентир)</span></div>
+<div class="stat"><b><span data-n="0" data-p="$" data-s="">0</span></b><span>плата за заявку в NVIDIA Inception</span></div>
+</div>
+<p class="disc rise" style="animation-delay:.62s">Независимый образовательный проект. Не материал AWS или NVIDIA, не обещание одобрения заявок. Суммы это потолки, а не гарантии.</p>
+</div>
+</header>
+
+<style>
+section.s{padding:92px 0;position:relative}
+section.alt{background:var(--pale)}
+.sh{margin-bottom:34px;max-width:780px}
+.sh .tg{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;color:var(--blue);margin:0 0 12px}
+.sh h2{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.025em}
+.sh p{color:var(--mut);font-size:17.5px;margin:0}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.sp{position:relative;overflow:hidden}
+.sp::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(3,169,244,.16),transparent 60%)}
+.sp:hover::after{opacity:1}
+</style>
+
+<style>
+.wiz{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 30px 80px rgba(7,38,74,.12);padding:34px;max-width:860px;position:relative;overflow:hidden}
+.pbar{height:6px;background:var(--pale);border-radius:99px;overflow:hidden;margin-bottom:26px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--blue));border-radius:99px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.wmeta{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:10px}
+.wq h3{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 8px;letter-spacing:-.015em;font-weight:800}
+.wq p.h{color:var(--mut);margin:0 0 24px;font-size:15.5px}
+.wq.in-r{animation:inr .45s cubic-bezier(.2,.7,.2,1)}
+.wq.in-l{animation:inl .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes inr{from{opacity:0;transform:translateX(34px)}}
+@keyframes inl{from{opacity:0;transform:translateX(-34px)}}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:16px;text-align:left;font-size:16.5px;font-weight:600;padding:16px 20px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s,box-shadow .2s}
+.opt:hover{border-color:var(--blue);background:var(--pale);transform:translateX(4px)}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:800;transition:background .2s,color .2s}
+.opt:hover .k,.opt.sel .k{background:var(--blue);color:#fff}
+.opt.sel{border-color:var(--blue);background:var(--pale);box-shadow:0 0 0 3px rgba(0,105,200,.15)}
+.wnav{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.lnk{background:none;border:0;color:var(--blue);font-weight:700;font-size:14.5px;cursor:pointer;padding:8px 4px}
+.lnk[disabled]{opacity:.35;cursor:default}
+.hintk{font-size:12.5px;color:var(--mut)}
+@media(max-width:560px){.wiz{padding:22px}.hintk{display:none}}
+</style>
+<section class="s" id="navigator"><div class="wrap">
+<div class="sh rv"><p class="tg">Навигатор</p><h2>Какой путь подходит именно вам</h2><p>Десять коротких вопросов. Страница считает всё у вас в браузере: ответы никуда не отправляются и не сохраняются.</p></div>
+<div class="wiz rv" id="wiz" style="--d:80ms">
+<div class="wmeta"><span id="wstep">Вопрос 1 из 10</span><span class="hintk">Подсказка: можно нажимать цифры 1–3 на клавиатуре</span></div>
+<div class="pbar"><i id="wpb"></i></div>
+<div class="wq" id="wq"></div>
+<div class="wnav"><button class="lnk" id="wback" type="button">← Назад</button><button class="lnk" id="wreset" type="button">Начать заново</button></div>
+</div>
+<div id="results" aria-live="polite"></div>
+</div></section>
+
+<style>
+.rhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px}
+.sumbox{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:28px 30px;margin:0 0 22px;box-shadow:0 20px 50px rgba(7,38,74,.25)}
+.sumbox h3{margin:0 0 8px;font-size:24px;letter-spacing:-.015em}
+.sumbox p{margin:0;color:#CFE6FF;font-size:16px}
+.progs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:34px}
+@media(max-width:860px){.progs{grid-template-columns:1fr}}
+.prog{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;box-shadow:0 10px 30px rgba(7,38,74,.07);transition:transform .25s,box-shadow .25s;opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0ms)}
+.prog:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(7,38,74,.14)}
+.prog-h{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--pale);color:var(--blue)}
+.prog-h h4{margin:0;font-size:19px;letter-spacing:-.01em;line-height:1.2}
+.prog-h .sub{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.gauge{margin-left:auto;position:relative;width:64px;height:64px;flex:none}
+.gauge svg{transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:6}
+.gauge .bg{stroke:var(--pale)}
+.gauge .fg{stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:163.4;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:800}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.st-yes .badge{background:var(--okbg);color:#066A47}.st-yes .gauge .fg{stroke:var(--ok)}
+.st-maybe .badge{background:var(--warnbg);color:var(--warn)}.st-maybe .gauge .fg{stroke:#E8A100}
+.st-no .badge{background:var(--nobg);color:var(--no)}.st-no .gauge .fg{stroke:#9AA8BA}
+.rs{list-style:none;margin:0 0 12px;padding:0}
+.rs li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:0 0 7px}
+.rs .m{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
+.m.y{background:var(--okbg);color:#066A47}.m.n{background:#FBE0E5;color:var(--bad)}.m.u{background:var(--warnbg);color:var(--warn)}
+.hintline{background:var(--warnbg);border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 12px}
+.blk{background:#FBE0E5;color:#7A1B2D;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 12px}
+details.how{font-size:13.5px;color:var(--mut);margin:6px 0 14px}
+details.how summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details.how table{width:100%;border-collapse:collapse;margin-top:8px}
+details.how td{padding:5px 6px;border-bottom:1px solid var(--line)}
+.prog .go{font-weight:700;font-size:14.5px;text-decoration:none}
+.prog .go:hover{text-decoration:underline}
+.sec{font-size:clamp(22px,3vw,30px);margin:10px 0 6px;font-weight:800;letter-spacing:-.02em}
+.sec+p{color:var(--mut);margin:0 0 20px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:980px){.days{grid-template-columns:1fr}}
+.day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:96px}
+.day h5{margin:0 0 8px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.task{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.4;margin:0 0 9px;cursor:pointer}
+.task input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;border:2px solid var(--line);border-radius:6px;margin:1px 0 0;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.task input:checked{background:var(--blue);border-color:var(--blue)}
+.task input:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.task input:checked+span{color:var(--mut);text-decoration:line-through}
+.task em{font-style:normal;font-size:11px;font-weight:800;background:#FBE0E5;color:var(--bad);padding:1px 7px;border-radius:99px;margin-left:4px}
+.ready{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:0 0 20px}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:var(--pale)}.ring .fg{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:226.2;stroke-dashoffset:226.2;transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:18px}
+.later{background:#fff;border:1px dashed var(--ice);border-radius:16px;padding:16px 20px;margin-bottom:22px;font-size:14.5px}
+.later h5{margin:0 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.later li{margin:0 0 6px}
+.promptbox{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+textarea{width:100%;min-height:200px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--pale);color:var(--ink);resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.okm{font-size:14px;color:var(--ok);font-weight:700}
+.how2{font-size:13.5px;color:var(--mut);margin-top:16px;max-width:760px}
+</style>
+
+<style>
+.calc{display:grid;grid-template-columns:380px 1fr;gap:26px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;box-shadow:0 10px 30px rgba(7,38,74,.07)}
+.panel label{display:block;font-weight:700;font-size:14px;margin:16px 0 8px}
+.panel label:first-child{margin-top:0}
+.panel input[type=number]{width:100%;font:inherit;font-size:18px;font-weight:700;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pre button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;color:var(--blue);cursor:pointer;transition:background .2s}
+.pre button:hover{background:var(--pale)}
+.big{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:.4em;font-weight:700;color:var(--mut);letter-spacing:0}
+#chart{width:100%;height:auto;margin-top:14px}
+.cn{font-size:14px;margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--pale)}
+.cn.w{background:var(--warnbg)}
+</style>
+<section class="s alt" id="calc"><div class="wrap">
+<div class="sh rv"><p class="tg">Калькулятор</p><h2>На сколько месяцев хватит кредитов</h2><p>Простой расчёт: ваш месячный расход на AWS и его рост против суммы кредитов. Это оценка, а не обещание: реальные условия и срок действия смотрите в консоли AWS.</p></div>
+<div class="calc rv" style="--d:80ms">
+<div class="panel">
+<label for="c-cr">Сумма кредитов, $</label>
+<input type="number" id="c-cr" value="5000" min="0" step="500" inputmode="numeric">
+<div class="pre"><button type="button" data-v="1000">Founders: $1 000</button><button type="button" data-v="5000">Founders: до $5 000</button><button type="button" data-v="200000">Portfolio: до $200 000</button></div>
+<label for="c-sp">Расход на AWS в первый месяц, $</label>
+<input type="number" id="c-sp" value="400" min="1" step="50" inputmode="numeric">
+<label for="c-g">Рост расхода в месяц: <span id="c-gv">10</span>%</label>
+<input type="range" id="c-g" min="0" max="40" value="10">
+</div>
+<div class="panel">
+<div class="big" id="c-out">0 <small>мес.</small></div>
+<div id="c-note" class="cn"></div>
+<svg id="chart" viewBox="0 0 560 220" role="img" aria-label="График накопленных расходов против суммы кредитов"></svg>
+</div>
+</div>
+</div></section>
+
+<style>
+.lad{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
+@media(max-width:860px){.lad{grid-template-columns:1fr}}
+.lv{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:16px;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;font-size:14px;color:var(--ink)}
+.lv:hover{transform:translateY(-3px)}
+.lv b{display:block;font-size:26px;font-weight:800;color:var(--blue);margin-bottom:4px}
+.lv span{font-weight:700;display:block}
+.lv.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 16px 40px rgba(7,38,74,.25)}
+.lv.on b{color:var(--sky)}
+.det{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 30px;display:grid;grid-template-columns:1fr 1fr;gap:26px;animation:rise .5s both}
+@media(max-width:860px){.det{grid-template-columns:1fr}}
+.det h4{margin:0 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.det p{margin:0 0 16px;font-size:15.5px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.flow span{background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.flow i{font-style:normal;color:var(--blue);font-weight:800}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px;position:relative}
+@media(max-width:860px){.tl{grid-template-columns:1fr}}
+.tl::before{content:"";position:absolute;left:0;right:0;top:19px;height:3px;background:linear-gradient(90deg,var(--sky),var(--blue));transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.tl.in::before{transform:scaleX(1)}
+@media(max-width:860px){.tl::before{display:none}}
+.tp{position:relative;padding-top:48px}
+.tp::before{content:"";position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--blue)}
+.tp h4{margin:0 0 6px;font-size:19px}
+.tp p{margin:0;color:var(--mut);font-size:14.5px}
+</style>
+<section class="s" id="os"><div class="wrap">
+<div class="sh rv"><p class="tg">Founder OS</p><h2>От ручной работы к AI-native компании</h2><p>Рабочий слой между фаундером, данными и процессами. Агент помогает и готовит, решение принимает человек. Выберите уровень, чтобы увидеть, как меняется один и тот же процесс.</p></div>
+<div class="lad rv" id="lad" role="tablist" aria-label="Уровни AI-автоматизации"></div>
+<div class="det rv" id="det"></div>
+<div class="tl rv" id="tl">
+<div class="tp"><h4>Idea</h4><p>Интервью с клиентами, гипотезы, первые $1 000 кредитов Founders.</p></div>
+<div class="tp"><h4>MVP</h4><p>AWS Activate, Inception для AI-проектов, простая архитектура без GPU, пока нет нагрузки.</p></div>
+<div class="tp"><h4>Traction</h4><p>Первые клиенты, Portfolio через Org ID, метрики и недельный обзор.</p></div>
+<div class="tp"><h4>Scale</h4><p>ISV Accelerate и AWS Marketplace для компаний с юрисдикцией и продуктом.</p></div>
+</div>
+<p style="margin-top:30px"><a class="btn line" href="https://github.com/ruslan-omarov/startup-growth-playbook/blob/main/founder-os/GETTING-STARTED.md">Быстрый старт Founder OS</a></p>
+</div></section>
+
+<style>
+.faq{max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 12px;transition:box-shadow .25s}
+.faq details[open]{box-shadow:0 14px 36px rgba(7,38,74,.1)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:17px;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:20px;transition:transform .3s,background .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--blue);color:#fff}
+.faq .a{padding:0 22px 20px;color:var(--mut);font-size:15.5px;animation:rise .4s both}
+footer{background:var(--navy);color:#B9DDFE;padding:46px 0;font-size:14px}
+footer b{color:#fff}
+footer a{color:var(--ice)}
+</style>
+<section class="s alt" id="faq"><div class="wrap">
+<div class="sh rv"><p class="tg">Вопросы</p><h2>Честные ответы</h2></div>
+<div class="faq rv" style="--d:80ms">
+<details><summary>Гарантируют ли кредиты одобрение заявки?</summary><div class="a">Нет. Суммы на странице это потолки. Решение принимает AWS, а причины отказа программа не публикует. Любые списки причин, которые вы встретите, это предположения.</div></details>
+<details><summary>Сколько ждать ответа и можно ли исправить заявку?</summary><div class="a">Ориентир 7–10 рабочих дней, но это не гарантия. После отправки заявку нельзя редактировать: придётся отменить, отвязать аккаунт и подать заново. Поэтому данные готовим заранее.</div></details>
+<details><summary>На что можно потратить кредиты?</summary><div class="a">На услуги AWS, в том числе на планы поддержки. Профессиональные услуги и обучение не покрываются. Кредиты применяются автоматически к новому потреблению, их нельзя направить на конкретный сервис и они не покрывают прошлые счета. Срок действия обычно 1–2 года.</div></details>
+<details><summary>Откуда берётся Organization ID для Portfolio?</summary><div class="a">От Activate Provider: акселератора, бизнес-ангела или венчурного фонда. Если провайдера у вас нет, начните с вопроса к своим инвесторам. Организация также может подать заявку на статус провайдера.</div></details>
+<details><summary>Правда ли, что NVIDIA даёт $5 000 на AWS?</summary><div class="a">Не подтверждено. Официальная страница упоминает бесплатные облачные кредиты от NVIDIA и партнёров, но без сумм. Условия конкретного предложения смотрите в портале Inception после одобрения.</div></details>
+<details><summary>Можно ли продавать через AWS Marketplace из Казахстана?</summary><div class="a">На дату проверки (7 декабря 2026) Казахстан не входит в список стран, где можно продавать платные продукты. Нужна структура в поддерживаемой юрисдикции. Обсудите с юристом и сверьтесь с актуальным списком AWS.</div></details>
+<details><summary>Это машинное обучение? Как считается подбор?</summary><div class="a">Нет, и это сделано намеренно. Навигатор это прозрачная система правил с весами: каждый критерий программы даёт баллы, а неизвестное считается с понижением. Вы видите, из чего сложилась оценка. Модель обучения на данных об одобрениях построить честно нельзя: таких данных нет в открытом доступе.</div></details>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p style="margin:0 0 10px"><b>Startup Growth Playbook</b> · Автор: Руслан Омаров · личный открытый проект</p>
+<p style="margin:0 0 10px">Условия программ меняются. Всегда сверяйтесь с официальными страницами: <a href="https://aws.amazon.com/startups/credits">AWS Activate</a>, <a href="https://www.nvidia.com/en-us/startups/">NVIDIA Inception</a>. Материалы под CC BY 4.0, код под MIT.</p>
+<p style="margin:0"><a href="https://github.com/ruslan-omarov/startup-growth-playbook">github.com/ruslan-omarov/startup-growth-playbook</a></p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var L='https://github.com/ruslan-omarov/startup-growth-playbook/blob/main/';
+var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- chrome: progress bar, nav, scroll spy ---------- */
+var nav=$('#nav'),bar=$('#bar');
+function onScroll(){
+ var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,mx=h.scrollHeight-h.clientHeight;
+ bar.style.width=(mx>0?sc/mx*100:0)+'%';
+ nav.classList.toggle('solid',sc>40);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+var spy=$$('.links a[data-s]');
+if('IntersectionObserver' in window){
+ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){spy.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-s')===e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+ ['navigator','calc','os','faq'].forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
+}
+
+/* ---------- reveal on scroll ---------- */
+function reveal(root){
+ var els=$$('.rv',root);
+ if(!('IntersectionObserver' in window)||reduce){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ els.forEach(function(e){io.observe(e)});
+}
+reveal();
+
+/* ---------- spotlight on cards ---------- */
+document.addEventListener('mousemove',function(e){
+ var t=e.target.closest&&e.target.closest('.sp');if(!t)return;
+ var r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px');
+});
+
+/* ---------- hero: count-up and word rotator ---------- */
+$$('[data-n]').forEach(function(el){
+ var n=+el.getAttribute('data-n'),p=el.getAttribute('data-p')||'',s=el.getAttribute('data-s')||'';
+ function set(v){el.textContent=p+Math.round(v)+s}
+ if(reduce){set(n);return}
+ var t0=null;
+ function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);set(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)}
+ setTimeout(function(){requestAnimationFrame(step)},700);
+});
+var words=['кредиты AWS Activate','место в NVIDIA Inception','заявки без лишних ошибок','AI-native управление компанией'],wi=0,rw=$('#rw');
+if(!reduce){setInterval(function(){rw.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;rw.textContent=words[wi];rw.classList.remove('out')},350)},2800)}
+
+/* ---------- navigator: questions ---------- */
+var Q=[
+ {id:'biz',t:'Чем занимается компания?',h:'Консалтинг, аутсорс, крипто, реселлинг и публичные компании не подходят для NVIDIA Inception.',o:[['product','Продукт, SaaS или платформа'],['excl','Консалтинг, аутсорс, крипто, реселлинг или публичная компания']]},
+ {id:'reg',t:'Компания официально зарегистрирована?',h:'Для Inception при подаче нужна дата регистрации.',o:[['yes','Да'],['no','Ещё нет']]},
+ {id:'age',t:'Сколько лет компании?',h:'Для Inception компания должна быть младше 10 лет.',o:[['lt2','Меньше 2 лет'],['2to10','От 2 до 10 лет'],['gt10','Больше 10 лет']]},
+ {id:'fund',t:'Откуда деньги в компании?',h:'Founders для самофинансируемых, Portfolio для компаний до Series B.',o:[['self','Свои деньги, внешних раундов не было'],['pre','Привлекли инвестиции, до Series B'],['late','Series B и позже']]},
+ {id:'org',t:'Есть Organization ID от Activate Provider?',h:'Org ID выдаёт акселератор, бизнес-ангел или венчурный фонд из каталога AWS.',o:[['yes','Да, есть'],['no','Нет'],['unk','Не знаю']],skip:function(a){return a.fund!=='pre'}},
+ {id:'ai',t:'Вы AI-стартап?',h:'NVIDIA Inception создана для компаний, которые строят AI-продукты.',o:[['yes','Да, AI в основе продукта'],['no','Нет']]},
+ {id:'dev',t:'В команде есть минимум один разработчик?',h:'Это один из критериев Inception.',o:[['yes','Да'],['no','Пока нет']]},
+ {id:'site',t:'Есть рабочий сайт продукта?',h:'Сайт нужен и для AWS Activate, и для Inception.',o:[['yes','Да'],['no','Пока нет']]},
+ {id:'stage',t:'На какой стадии продукт?',h:'От стадии зависит, что делать сначала.',o:[['idea','Идея, проверяю гипотезы'],['mvp','MVP, первые пользователи'],['rev','Есть выручка']]},
+ {id:'country',t:'В какой стране юридическое лицо?',h:'Нужно только для оценки AWS Marketplace.',o:[['kz','Казахстан'],['cis','Другая страна СНГ'],['other','ЕС, США, Великобритания или другая']]}
+];
+var A={},idx=0,dir='r';
+function visible(){return Q.filter(function(q){return !(q.skip&&q.skip(A))})}
+function renderQ(){
+ var vis=visible(),q=Q[idx],pos=vis.indexOf(q);
+ $('#wstep').textContent='Вопрос '+(pos+1)+' из '+vis.length;
+ $('#wpb').style.width=(pos/vis.length*100)+'%';
+ var box=$('#wq');box.className='wq '+(dir==='r'?'in-r':'in-l');
+ var h='<h3>'+q.t+'</h3><p class="h">'+q.h+'</p><div class="opts">';
+ q.o.forEach(function(o,i){h+='<button type="button" class="opt'+(A[q.id]===o[0]?' sel':'')+'" data-v="'+o[0]+'"><span class="k">'+(i+1)+'</span>'+o[1]+'</button>'});
+ box.innerHTML=h+'</div>';
+ $('#wback').disabled=pos===0;
+}
+function nextIdx(from){var i=from+1;while(i<Q.length&&Q[i].skip&&Q[i].skip(A))i++;return i}
+function prevIdx(from){var i=from-1;while(i>=0&&Q[i].skip&&Q[i].skip(A))i--;return i}
+function pick(v){
+ var q=Q[idx];A[q.id]=v;
+ if(q.id==='fund'&&v!=='pre')delete A.org;
+ var nx=nextIdx(idx);
+ setTimeout(function(){
+  if(nx>=Q.length){$('#wpb').style.width='100%';showResults();return}
+  idx=nx;dir='r';renderQ();
+ },reduce?0:240);
+ $$('.opt',$('#wq')).forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-v')===v)});
+}
+$('#wq').addEventListener('click',function(e){var b=e.target.closest('.opt');if(b)pick(b.getAttribute('data-v'))});
+$('#wback').addEventListener('click',function(){var p=prevIdx(idx);if(p>=0){idx=p;dir='l';renderQ()}});
+$('#wreset').addEventListener('click',function(){A={};idx=0;dir='l';$('#results').innerHTML='';renderQ()});
+document.addEventListener('keydown',function(e){
+ var w=$('#wiz'),r=w.getBoundingClientRect();
+ if(r.bottom<0||r.top>innerHeight)return;
+ if(/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;
+ var n=parseInt(e.key,10);if(!n)return;
+ var q=Q[idx];if(q&&q.o[n-1]&&!$('#results').firstChild)pick(q.o[n-1][0]);
+});
+renderQ();
+
+/* ---------- navigator: rule-based scoring (transparent, not ML) ---------- */
+function R(w,ok,t,hard){return {w:w,ok:ok,t:ok===true?t.y:ok===false?t.n:(t.u||t.n),hard:!!hard&&ok===false}}
+function finish(rules){
+ var got=0,tot=0,blockers=[];
+ rules.forEach(function(r){tot+=r.w;if(r.ok===true)got+=r.w;else if(r.ok===null)got+=r.w*.4;if(r.hard)blockers.push(r.t)});
+ var score=Math.round(100*got/tot);
+ if(blockers.length)score=Math.min(score,35);
+ var status=blockers.length?'no':score>=85?'yes':score>=55?'maybe':'no';
+ return {score:score,status:status,blockers:blockers,rules:rules};
+}
+var ICON={
+ cloud:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.2 4.2 0 0 1-.5 8.5z"/></svg>',
+ org:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5l-6 5M12 11.5l6 5"/></svg>',
+ chip:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+ store:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9v10h16V9M4 9h16M9 19v-5h6v5"/></svg>'
+};
+function evaluate(a){
+ var prod=a.biz==='product',own=a.fund==='self',pre=a.fund==='pre';
+ var orgOk=a.org==='yes'?true:a.org==='unk'?null:false;
+ var P=[];
+ P.push(Object.assign({id:'founders',name:'AWS Activate Founders',sub:'Для самофинансируемых стартапов',icon:ICON.cloud,link:'https://aws.amazon.com/startups/credits',doc:L+'aws/NAVIGATOR.md',cap:'Старт с $1 000, у отдельных участников до $5 000'},finish([
+  R(40,own,{y:'Самофинансирование: внешних раундов нет',n:'Founders для самофинансируемых, а у вас есть внешние инвестиции или поздний раунд'},true),
+  R(15,a.site==='yes',{y:'Есть рабочий сайт',n:'Нужен рабочий сайт'}),
+  R(10,a.reg==='yes',{y:'Компания зарегистрирована',n:'Лучше сначала зарегистрировать компанию'}),
+  R(10,a.age!=='gt10',{y:'Компании меньше 10 лет',n:'Компания старше 10 лет'}),
+  R(15,null,{y:'',n:'',u:'Нужен AWS-аккаунт на Paid Tier Plan и новый статус в Activate Credits: проверьте'})
+ ])));
+ P.push(Object.assign({id:'portfolio',name:'AWS Activate Portfolio',sub:'Для компаний до Series B через Org ID',icon:ICON.org,link:'https://aws.amazon.com/startups/credits',doc:L+'aws/NAVIGATOR.md',cap:'До $200 000'},finish([
+  R(40,pre,{y:'Привлечены инвестиции, стадия до Series B',n:'Portfolio для компаний до Series B с внешними инвестициями'},true),
+  R(35,pre?orgOk:false,{y:'Есть Organization ID',n:'Нет Org ID: его выдаёт Activate Provider (акселератор, ангел, фонд)',u:'Не уверены, есть ли Org ID: уточните у инвестора или акселератора'}),
+  R(10,a.reg==='yes',{y:'Компания зарегистрирована',n:'Нужна зарегистрированная компания'}),
+  R(5,a.site==='yes',{y:'Есть рабочий сайт',n:'Нужен рабочий сайт'}),
+  R(10,a.age!=='gt10',{y:'Компании меньше 10 лет',n:'Компания старше 10 лет'})
+ ]),{hint:pre&&a.org!=='yes'?'Главная задача: получить Org ID у провайдера. Каталог: startups.aws.com/providers':''}));
+ P.push(Object.assign({id:'nvidia',name:'NVIDIA Inception',sub:'Бесплатная программа для AI-стартапов',icon:ICON.chip,link:'https://www.nvidia.com/en-us/startups/',doc:L+'nvidia/README.md',cap:'SDK, обучение, предложения партнёров'},finish([
+  R(25,prod,{y:'Продуктовая компания',n:'Консалтинг, аутсорс, крипто, реселлинг и публичные компании не подходят'},true),
+  R(25,a.ai==='yes',{y:'AI в основе продукта',n:'Программа для AI-стартапов'},true),
+  R(15,a.reg==='yes',{y:'Компания зарегистрирована',n:'Нужна официальная регистрация и дата регистрации'},true),
+  R(15,a.age!=='gt10',{y:'Компании меньше 10 лет',n:'Компания должна быть младше 10 лет'},true),
+  R(10,a.site==='yes',{y:'Есть рабочий сайт',n:'Нужен рабочий сайт'},true),
+  R(10,a.dev==='yes',{y:'Есть минимум один разработчик',n:'Нужен минимум один разработчик'},true)
+ ]),{hint:''}));
+ P.push(Object.assign({id:'market',name:'AWS Marketplace и ISV',sub:'Позже: после первых клиентов',icon:ICON.store,link:'',doc:L+'aws/MARKETPLACE-ISV.md',cap:'Глобальный канал продаж для продуктовых компаний'},finish([
+  R(20,prod,{y:'Продуктовая компания',n:'Marketplace для софтверных продуктов'},true),
+  R(30,a.stage==='rev'?true:a.stage==='mvp'?null:false,{y:'Есть выручка и продукт',n:'Сначала нужен работающий продукт и клиенты',u:'MVP есть, нужны первые клиенты и стабильный продукт'}),
+  R(35,a.country==='kz'?false:null,{y:'',n:'Казахстан не входит в список стран-продавцов платных продуктов (на 7 дек 2026): нужна структура в поддерживаемой юрисдикции',u:'Проверьте, входит ли ваша страна в актуальный список AWS'},a.country==='kz'),
+  R(15,a.reg==='yes',{y:'Есть юрлицо',n:'Нужно юридическое лицо'})
+ ]),{hint:''}));
+ P.sort(function(x,y){return y.score-x.score});
+ return P;
+}
+var LBL={yes:'Подходит по критериям',maybe:'Вероятно подходит, есть что проверить',no:'Пока не подходит'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function profileChips(a){
+ var h='';Q.forEach(function(q){if(a[q.id]!==undefined){var o=q.o.filter(function(x){return x[0]===a[q.id]})[0];h+='<span class="chip">'+esc(o[1])+'</span>'}});return h;
+}
+function summaryText(a,P){
+ var ok=P.filter(function(p){return p.status!=='no'&&p.id!=='market'});
+ if(ok.length){return {h:'Начните с: '+ok.map(function(p){return p.name}).join(' и '),p:'Это программы, критериям которых вы отвечаете по вашим ответам. Решение всегда принимает сама программа, поэтому готовьте заявку аккуратно и заранее.'}}
+ var bl=[];P.forEach(function(p){if(p.id!=='market')p.blockers.forEach(function(b){if(bl.indexOf(b)<0)bl.push(b)})});
+ return {h:'Сначала закройте главные блокеры',p:bl.slice(0,2).join('. ')+'.'};
+}
+/* ---------- action plan ---------- */
+function buildTasks(a,P){
+ var S={};P.forEach(function(p){S[p.id]=p});
+ var aws=S.founders.status!=='no'||S.portfolio.status!=='no',nv=S.nvidia.status!=='no';
+ var T=[
+  {id:'reg',day:1,on:a.reg==='no',t:'Зарегистрируйте компанию: без даты регистрации не подать в Inception и Portfolio',flag:'блокер'},
+  {id:'bid',day:1,on:aws,t:'Создайте AWS Builder ID на рабочую почту. Один Builder ID привязывается к одному AWS-аккаунту'},
+  {id:'acc',day:1,on:aws,t:'Проверьте AWS-аккаунт: Paid Tier Plan и права администратора'},
+  {id:'prof',day:2,on:aws,t:'Соберите данные: стадия, сайт, дата последнего раунда. Заявку нельзя править после отправки'},
+  {id:'org',day:2,on:a.fund==='pre'&&a.org!=='yes',t:'Спросите инвестора или акселератор, являются ли они Activate Provider, и получите Org ID'},
+  {id:'wl',day:3,on:aws,t:'Опишите нагрузку: что запускаете, какие сервисы AWS, ожидаемый расход в месяц'},
+  {id:'deck',day:3,on:nv,t:'Подготовьте pitch deck и технический use case (шаблоны в репозитории)'},
+  {id:'apF',day:4,on:S.founders.status!=='no',t:'Подайте заявку Activate Founders'},
+  {id:'apP',day:4,on:a.fund==='pre'&&a.org==='yes',t:'Подайте заявку Activate Portfolio с Org ID'},
+  {id:'apN',day:5,on:nv,t:'Подайте заявку в NVIDIA Inception (кнопка Apply Now)'},
+  {id:'cd',day:6,on:true,t:'Проведите 3 интервью по гайду CustDev и разберите их промптом из founder-os'},
+  {id:'ctx',day:7,on:true,t:'Заполните company-context.md: его будет читать ваш ассистент'},
+  {id:'wait',day:7,on:aws,t:'После отправки ждите ответа: ориентир 7–10 рабочих дней, это не гарантия'}
+ ];
+ return T.filter(function(x){return x.on});
+}
+function buildPrompt(a,P,tasks){
+ var lines=['Ты помогаешь фаундеру получить облачные ресурсы и выстроить работу компании с ИИ. Работай по репозиторию https://github.com/ruslan-omarov/startup-growth-playbook (начни с AGENTS.md и aws/NAVIGATOR.md).',
+ '','Правила: не придумывай суммы, сроки и условия; помечай, что подтверждено официальной страницей, а что нет; не обещай одобрения заявки; ничего не отправляй наружу без моего подтверждения; не проси пароли и ключи.',
+ '','Мой профиль:'];
+ Q.forEach(function(q){if(A[q.id]!==undefined){var o=q.o.filter(function(x){return x[0]===A[q.id]})[0];lines.push('- '+q.t+' '+o[1])}});
+ lines.push('','Предварительная оценка навигатора (правила, не гарантия):');
+ P.forEach(function(p){lines.push('- '+p.name+': '+LBL[p.status].toLowerCase()+' ('+p.score+'/100)')});
+ lines.push('','Мой план на 7 дней:');
+ tasks.forEach(function(t){lines.push('День '+t.day+': '+t.t)});
+ lines.push('','Задай мне по одному вопросу, чтобы уточнить, что неизвестно, и проведи по первому шагу.');
+ return lines.join('\n');
+}
+function showResults(){
+ var P=evaluate(A),sum=summaryText(A,P),tasks=buildTasks(A,P),done=store.get('done')||{};
+ var h='<div class="rhead rv in"><b style="margin-right:6px">Ваш профиль:</b>'+profileChips(A)+'</div>';
+ h+='<div class="sumbox rv in"><h3>'+esc(sum.h)+'</h3><p>'+esc(sum.p)+'</p></div><div class="progs">';
+ P.forEach(function(p,i){
+  h+='<article class="prog sp st-'+p.status+'" style="--d:'+(i*110)+'ms"><div class="prog-h"><div class="ico">'+p.icon+'</div><div><h4>'+esc(p.name)+'</h4><p class="sub">'+esc(p.sub)+'</p></div><div class="gauge" data-s="'+p.score+'"><svg width="64" height="64" viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26"/></svg><b>'+p.score+'</b></div></div>';
+  h+='<span class="badge">'+LBL[p.status]+'</span>';
+  if(p.blockers.length)h+='<div class="blk"><b>Блокер:</b> '+esc(p.blockers[0])+'</div>';
+  else if(p.hint)h+='<div class="hintline">'+esc(p.hint)+'</div>';
+  h+='<ul class="rs">';
+  p.rules.forEach(function(r){if(!r.t)return;var c=r.ok===true?'y':r.ok===false?'n':'u',m=r.ok===true?'✓':r.ok===false?'✕':'?';h+='<li><span class="m '+c+'">'+m+'</span><span>'+esc(r.t)+'</span></li>'});
+  h+='</ul><details class="how"><summary>Как посчитан балл</summary><table>';
+  p.rules.forEach(function(r){h+='<tr><td>'+(r.ok===true?'✓':r.ok===false?'✕':'?')+'</td><td>вес '+r.w+'</td><td>'+(r.ok===true?'+'+r.w:r.ok===null?'+'+(r.w*.4).toFixed(0)+' (не знаем)':'0')+'</td></tr>'});
+  h+='</table><p style="margin:8px 0 0">Блокирующее условие ограничивает итог 35 баллами. Неизвестное считается за 40% веса.</p></details>';
+  h+='<a class="go" href="'+(p.link||p.doc)+'">'+(p.link?'Официальная страница ↗':'Подробнее в плейбуке ↗')+'</a>'+(p.link?' &nbsp; <a class="go" href="'+p.doc+'">Чек-лист ↗</a>':'')+'</article>';
+ });
+ h+='</div><h3 class="sec">План на 7 дней</h3><p>Отмечайте шаги: прогресс сохраняется только в вашем браузере.</p>';
+ h+='<div class="ready"><div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" id="rfg" cx="42" cy="42" r="36"/></svg><b id="rpc">0%</b></div><div><b style="font-size:18px" id="rtx"></b><div style="color:var(--mut);font-size:14px">готовность к подаче заявок</div></div></div>';
+ h+='<div class="days">';
+ for(var d=1;d<=7;d++){
+  h+='<div class="day"><h5>День '+d+'</h5>';
+  tasks.filter(function(t){return t.day===d}).forEach(function(t){h+='<label class="task"><input type="checkbox" data-id="'+t.id+'"'+(done[t.id]?' checked':'')+'><span>'+esc(t.t)+(t.flag?'<em>'+t.flag+'</em>':'')+'</span></label>'});
+  h+='</div>';
+ }
+ h+='</div>';
+ var mk=P.filter(function(p){return p.id==='market'})[0],later=[];
+ if(A.stage!=='idea')later.push(A.country==='kz'?'AWS Marketplace: для продаж из Казахстана нужна структура в поддерживаемой юрисдикции. Обсудите с юристом.':'AWS Marketplace и ISV Accelerate: сверьте список юрисдикций и условия, когда появятся первые клиенты.');
+ later.push('Не покупайте GPU, пока нет подтверждённой нагрузки: большинству AI-приложений хватает API моделей.');
+ h+='<div class="later"><h5>Позже</h5><ul style="margin:0;padding-left:20px">'+later.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+ h+='<div class="promptbox"><h3 class="sec" style="margin-top:0">Продолжите с ИИ-ассистентом</h3><p style="color:var(--mut);margin:0 0 14px">Промпт уже содержит ваш профиль и план. Вставьте его в Claude, ChatGPT или другой ассистент.</p><textarea id="pr" readonly></textarea><div class="acts"><button class="btn sm" id="cp" type="button">Скопировать промпт</button><button class="btn line sm" id="cs" type="button">Скопировать только план</button><span class="okm" id="cpm"></span></div></div>';
+ h+='<p class="how2">Подбор основан на прозрачных правилах с весами по официальным критериям программ на 7 декабря 2026. Это не машинное обучение и не прогноз одобрения: окончательное решение принимает программа.</p>';
+ var box=$('#results');box.innerHTML=h;
+ $('#pr').value=buildPrompt(A,P,tasks);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){$$('.gauge',box).forEach(function(g){g.querySelector('.fg').style.strokeDashoffset=(163.4*(1-(+g.getAttribute('data-s'))/100)).toFixed(1)})})});
+ function ring(){var all=$$('.task input',box),n=all.filter(function(x){return x.checked}).length,k=all.length?n/all.length:0;
+  $('#rfg').style.strokeDashoffset=(226.2*(1-k)).toFixed(1);$('#rpc').textContent=Math.round(k*100)+'%';$('#rtx').textContent=n+' из '+all.length+' шагов';}
+ ring();
+ box.addEventListener('change',function(e){if(e.target.matches&&e.target.matches('.task input')){var d2=store.get('done')||{};d2[e.target.getAttribute('data-id')]=e.target.checked;store.set('done',d2);ring()}});
+ function copy(txt,btn){var m=$('#cpm');function ok(){m.textContent='Скопировано';setTimeout(function(){m.textContent=''},2200)}function no(){var t=$('#pr');t.focus();t.select();m.textContent='Выделено: нажмите Ctrl+C или Cmd+C'}
+  try{navigator.clipboard.writeText(txt).then(ok,no)}catch(e){no()}}
+ $('#cp').addEventListener('click',function(){copy($('#pr').value)});
+ $('#cs').addEventListener('click',function(){copy(tasks.map(function(t){return 'День '+t.day+': '+t.t}).join('\n'))});
+ setTimeout(function(){box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},60);
+}
+
+/* ---------- calculator ---------- */
+(function(){
+ var cr=$('#c-cr'),sp=$('#c-sp'),g=$('#c-g'),gv=$('#c-gv'),out=$('#c-out'),note=$('#c-note'),ch=$('#chart');
+ function calc(){
+  var C=Math.max(0,+cr.value||0),S=Math.max(1,+sp.value||1),G=(+g.value)/100;gv.textContent=g.value;
+  var cum=0,m=0,pts=[0],MAX=48;
+  while(m<MAX&&cum<C){var mo=S*Math.pow(1+G,m);if(cum+mo>=C){m+=(C-cum)/mo;cum=C;break}cum+=mo;m++;pts.push(cum)}
+  var months=cum>=C?m:MAX;
+  var txt=months>=MAX?'48+':(Math.round(months*10)/10).toString().replace('.',',');
+  out.innerHTML=txt+' <small>мес.</small>';
+  note.className='cn'+(months>12?' w':'');
+  note.textContent=months>=MAX?'Кредитов хватит дольше четырёх лет, но срок их действия обычно 1–2 года: считайте не больше этого срока.':months>12?'Срок действия кредитов обычно 1–2 года: проверьте дату окончания в консоли AWS, часть суммы может сгореть.':'Когда кредиты закончатся, расход пойдёт с вашей карты: заранее заведите AWS Budgets и оповещения.';
+  var W=560,H=220,pad=30,N=Math.min(Math.ceil(months)+2,MAX+1),maxY=Math.max(C,pts[pts.length-1])*1.1||1;
+  var X=function(i){return pad+(W-pad*2)*i/Math.max(1,N-1)},Y=function(v){return H-pad-(H-pad*2)*v/maxY};
+  var line=pts.map(function(v,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)}).join(' ');
+  ch.innerHTML='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+Y(C)+'" y2="'+Y(C)+'" stroke="#E8A100" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(W-pad)+'" y="'+(Y(C)-8)+'" text-anchor="end" font-size="12" font-weight="700" fill="#B76E00">кредиты $'+C.toLocaleString('ru-RU')+'</text><path d="'+line+'" fill="none" stroke="#0069C8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:'+(reduce?0:1)+'"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="'+(reduce?0:0.9)+'s" fill="freeze"/></path><line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+(H-pad)+'" y2="'+(H-pad)+'" stroke="#CFE4FA"/><text x="'+pad+'" y="'+(H-8)+'" font-size="12" fill="#4A6A8F">месяц 0</text><text x="'+(W-pad)+'" y="'+(H-8)+'" text-anchor="end" font-size="12" fill="#4A6A8F">месяц '+Math.min(N-1,MAX)+'</text>';
+ }
+ [cr,sp,g].forEach(function(e){e.addEventListener('input',calc)});
+ $$('.pre button').forEach(function(b){b.addEventListener('click',function(){cr.value=b.getAttribute('data-v');calc()})});
+ calc();
+})();
+
+/* ---------- Founder OS ladder ---------- */
+var LV=[
+ {k:'L0',n:'Manual',d:'Всё делаете руками, без ИИ',ex:['Лид пишет в почту','Вы читаете','Вы отвечаете вручную'],m:'Скорость ответа зависит от вашего времени',r:'Фаундер становится бутылочным горлышком',nx:'Опишите процесс по шагам и выберите один повторяющийся, например входящий лид.'},
+ {k:'L1',n:'AI-assisted',d:'ИИ помогает, человек делает',ex:['Лид пишет','ИИ предлагает черновик','Вы правите и отправляете'],m:'Время на ответ короче, качество текста ровнее',r:'Ответы зависят от того, что вы вставили в диалог',nx:'Заведите company-context.md, чтобы ассистент знал компанию и клиента.'},
+ {k:'L2',n:'Workflow',d:'Шаги автоматизированы, ИИ внутри процесса',ex:['Лид попадает в CRM','ИИ квалифицирует','Задача и черновик готовы'],m:'Лиды не теряются, видно воронку',r:'Ломается при нестандартных случаях',nx:'Добавьте точки утверждения: деньги, письма клиентам и данные меняет только человек.'},
+ {k:'L3',n:'Agentic',d:'Агент ведёт задачу, человек утверждает',ex:['Агент собирает контекст','Ведёт переписку по сценарию','Человек утверждает ключевое'],m:'Человек тратит время только на решения',r:'Нужны права, логи и защита данных',nx:'Заведите журнал решений и логирование действий агента, секреты держите вне репозитория.'},
+ {k:'L4',n:'AI-native',d:'Процессы и данные построены вокруг ИИ',ex:['Данные структурированы','Агенты связаны через MCP','Метрики считаются сами'],m:'Компания масштабируется без линейного роста команды',r:'Зависимость от поставщиков моделей',nx:'Большинству стартапов в ближайший год достаточно L1–L2. Не прыгайте через уровни.'}
+];
+var cur=1;
+function lad(){
+ $('#lad').innerHTML=LV.map(function(l,i){return '<button type="button" role="tab" class="lv'+(i===cur?' on':'')+'" data-i="'+i+'" aria-selected="'+(i===cur)+'"><b>'+l.k+'</b><span>'+l.n+'</span>'+l.d+'</button>'}).join('');
+ var l=LV[cur];
+ $('#det').innerHTML='<div><h4>Входящий лид на этом уровне</h4><div class="flow">'+l.ex.map(function(x,i){return (i?'<i>→</i>':'')+'<span>'+esc(x)+'</span>'}).join('')+'</div><h4 style="margin-top:20px">Что получаете</h4><p>'+esc(l.m)+'</p></div><div><h4>Риск уровня</h4><p>'+esc(l.r)+'</p><h4>Следующий шаг</h4><p>'+esc(l.nx)+'</p></div>';
+}
+$('#lad').addEventListener('click',function(e){var b=e.target.closest('.lv');if(b){cur=+b.getAttribute('data-i');lad()}});
+lad();
+$$('.tl').forEach(function(t){if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){t.classList.add('in');o.disconnect()}})},{threshold:.3});o.observe(t)}else t.classList.add('in')});
+})();
+</script>
+</body>
+</html>
